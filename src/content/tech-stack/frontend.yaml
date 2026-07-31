@@ -1,0 +1,19 @@
+label: Frontend
+order: 1
+tools:
+  - name: React
+    icon: /images/tools/react.svg
+    blurb: For building fast, interactive UIs
+  - name: Next.js
+    icon: /images/tools/nextjs.svg
+    blurb: "React framework with routing & SSR"
+    invert: true
+  - name: TypeScript
+    icon: /images/tools/typescript.svg
+    blurb: Typed JavaScript for safer code
+  - name: Astro
+    icon: /images/tools/astro.webp
+    blurb: Content-focused framework for fast sites
+  - name: Webflow
+    icon: /images/tools/webflow.svg
+    blurb: Visual builder for responsive sites

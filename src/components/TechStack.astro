@@ -1,65 +1,15 @@
 ---
+import { getCollection } from "astro:content";
 import Eyebrow from "./ui/Eyebrow.astro";
-const categories = [
-  {
-    label: "Frontend",
-    tools: [
-      { name: "React", icon: "/images/tools/react.svg", blurb: "For building fast, interactive UIs" },
-      {
-        name: "Next.js",
-        icon: "/images/tools/nextjs.svg",
-        blurb: "React framework with routing & SSR",
-        invert: true,
-      },
-      { name: "TypeScript", icon: "/images/tools/typescript.svg", blurb: "Typed JavaScript for safer code" },
-      { name: "Astro", icon: "/images/tools/astro.svg", blurb: "Content-focused framework for fast sites", invert: true },
-      { name: "Webflow", icon: "/images/tools/webflow.svg", blurb: "Visual builder for responsive sites" },
-    ],
-  },
-  {
-    label: "Backend",
-    tools: [
-      { name: "Node.js", icon: "/images/tools/nodejs.svg", blurb: "JavaScript runtime for servers" },
-      {
-        name: "Express",
-        icon: "/images/tools/express.svg",
-        blurb: "Minimal framework for APIs",
-        invert: true,
-      },
-      { name: "MongoDB", icon: "/images/tools/mongodb.svg", blurb: "Flexible NoSQL database system" },
-      { name: "Neon", icon: "/images/tools/neon.svg", blurb: "Serverless Postgres database" },
-    ],
-  },
-  {
-    label: "Tools & DevOps",
-    tools: [
-      {
-        name: "Git & GitHub",
-        icon: "/images/tools/github.svg",
-        blurb: "Version control and collaboration",
-        invert: true,
-      },
-      { name: "Docker", icon: "/images/tools/docker.svg", blurb: "Containers for isolated environments" },
-    ],
-  },
-  {
-    label: "Design & Workflow",
-    tools: [
-      { name: "Figma", icon: "/images/tools/figma.svg", blurb: "UI design and collaboration tool" },
-      {
-        name: "Notion",
-        icon: "/images/tools/notion.svg",
-        blurb: "Planning and docs in one place",
-        invert: true,
-      },
-    ],
-  },
-];
+
+const categories = (await getCollection("techStack")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 ---
 
 <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
   {
-    categories.map((category) => (
+    categories.map(({ data: category }) => (
       <div>
         <Eyebrow>{category.label}</Eyebrow>
         <div class="mt-4 flex flex-col gap-4">

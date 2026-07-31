@@ -1,5 +1,5 @@
 import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const projects = defineCollection({
@@ -24,4 +24,52 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const techStack = defineCollection({
+  loader: glob({ pattern: "**/*.yaml", base: "./src/content/tech-stack" }),
+  schema: z.object({
+    label: z.string(),
+    order: z.number().int().positive(),
+    tools: z
+      .array(
+        z.object({
+          name: z.string(),
+          icon: z.string(),
+          blurb: z.string(),
+          invert: z.boolean().default(false),
+        }),
+      )
+      .min(1),
+  }),
+});
+
+const experience = defineCollection({
+  loader: file("./src/content/experience.yaml"),
+  schema: z.object({
+    order: z.number().int().positive(),
+    title: z.string(),
+    org: z.string(),
+    employmentType: z.string(),
+    period: z.string(),
+    logo: z.string().optional(),
+  }),
+});
+
+const skills = defineCollection({
+  loader: glob({ pattern: "**/*.yaml", base: "./src/content/skills" }),
+  schema: z.object({
+    title: z.string(),
+    order: z.number().int().positive(),
+    skills: z.array(z.string()).min(1),
+  }),
+});
+
+const values = defineCollection({
+  loader: file("./src/content/values.yaml"),
+  schema: z.object({
+    order: z.number().int().positive(),
+    title: z.string(),
+    description: z.string(),
+  }),
+});
+
+export const collections = { projects, techStack, experience, skills, values };

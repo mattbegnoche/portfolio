@@ -2,13 +2,9 @@
 import Eyebrow from "./ui/Eyebrow.astro";
 import Card from "./ui/Card.astro";
 
-interface Skill {
-  label: string;
-}
-
 interface Props {
   title: string;
-  skills: Skill[];
+  skills: string[];
 }
 
 const { title, skills } = Astro.props;
@@ -19,7 +15,7 @@ const { title, skills } = Astro.props;
   <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
     {
       skills.map((skill) => (
-        <li class="flex items-center gap-2 text-sm">{skill.label}</li>
+        <li class="flex items-center gap-2 text-sm">{skill}</li>
       ))
     }
   </ul>

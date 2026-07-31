@@ -1,0 +1,20 @@
+# Principles render in `order`; content collections don't preserve file order.
+- id: simplicity
+  order: 1
+  title: Simplicity
+  description: Clarity over complexity
+
+- id: efficiency
+  order: 2
+  title: Efficiency
+  description: Fast, but never rushed
+
+- id: accessibility
+  order: 3
+  title: Accessibility
+  description: Built for real people
+
+- id: aesthetics
+  order: 4
+  title: Aesthetics
+  description: Design that feels right

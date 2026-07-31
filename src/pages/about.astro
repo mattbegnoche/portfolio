@@ -5,57 +5,16 @@ import Section from "../components/global/Section.astro";
 import SkillBlock from "../components/SkillBlock.astro";
 import ExperienceBlock from "../components/ExperienceBlock.astro";
 import ValueBlock from "../components/ValueBlock.astro";
+import { getCollection } from "astro:content";
 
-const hardSkills = [
-  { label: "Web Development" },
-  { label: "No-Code Tools" },
-  { label: "UI/UX & Design" },
-  { label: "CMS Integration" },
-  { label: "SEO Best Practices" },
-  { label: "Speed Optimization" },
-  { label: "Design Systems" },
-  { label: "CI/CD Basics" },
-];
+const byOrder = <T extends { data: { order: number } }>(a: T, b: T) =>
+  a.data.order - b.data.order;
 
-const softSkills = [
-  { label: "Communication" },
-  { label: "Problem-Solving" },
-  { label: "Collaboration" },
-  { label: "Time Management" },
-  { label: "Creativity" },
-  { label: "Accountability" },
-  { label: "Curiosity" },
-  { label: "Adaptability" },
-];
-
-const experience = [
-  {
-    title: "Web Developer",
-    org: "GoGuardian",
-    employmentType: "Full-time",
-    period: "Jun 2024 – Present",
-    logo: "/images/logos/goguardian.svg",
-  },
-  {
-    title: "Web Developer",
-    org: "One Branding",
-    employmentType: "Freelance",
-    period: "Feb 2022 – Present",
-  },
-  {
-    title: "Logistics Officer",
-    org: "Iowa National Guard",
-    employmentType: "Part-time",
-    period: "Jun 2022 – Present",
-  },
-];
-
-const values = [
-  { title: "Simplicity", description: "Clarity over complexity" },
-  { title: "Efficiency", description: "Fast, but never rushed" },
-  { title: "Accessibility", description: "Built for real people" },
-  { title: "Aesthetics", description: "Design that feels right" },
-];
+const [skills, experience, values] = await Promise.all([
+  getCollection("skills").then((entries) => entries.sort(byOrder)),
+  getCollection("experience").then((entries) => entries.sort(byOrder)),
+  getCollection("values").then((entries) => entries.sort(byOrder)),
+]);
 ---
 
 <BaseLayout
@@ -76,22 +35,21 @@ const values = [
       thoughtful design.
     </h2>
     <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <SkillBlock title="Hard Skills" skills={hardSkills} />
-      <SkillBlock title="Soft Skills" skills={softSkills} />
+      {skills.map(({ data }) => <SkillBlock {...data} />)}
     </div>
   </Section>
 
   <Section class="mt-16">
     <Eyebrow>Work History</Eyebrow>
     <div class="mt-6 flex flex-col gap-4">
-      {experience.map((role) => <ExperienceBlock {...role} />)}
+      {experience.map(({ data }) => <ExperienceBlock {...data} />)}
     </div>
   </Section>
 
   <Section class="mt-16">
     <Eyebrow>My Principles</Eyebrow>
     <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-      {values.map((value) => <ValueBlock {...value} />)}
+      {values.map(({ data }) => <ValueBlock {...data} />)}
     </div>
   </Section>
 </BaseLayout>

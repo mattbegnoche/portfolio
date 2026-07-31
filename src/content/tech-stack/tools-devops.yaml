@@ -1,0 +1,10 @@
+label: "Tools & DevOps"
+order: 3
+tools:
+  - name: "Git & GitHub"
+    icon: /images/tools/github.svg
+    blurb: Version control and collaboration
+    invert: true
+  - name: Docker
+    icon: /images/tools/docker.svg
+    blurb: Containers for isolated environments

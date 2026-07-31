@@ -1,0 +1,10 @@
+label: "Design & Workflow"
+order: 4
+tools:
+  - name: Figma
+    icon: /images/tools/figma.svg
+    blurb: UI design and collaboration tool
+  - name: Notion
+    icon: /images/tools/notion.svg
+    blurb: Planning and docs in one place
+    invert: true
