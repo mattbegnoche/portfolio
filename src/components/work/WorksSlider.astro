@@ -1,0 +1,105 @@
+---
+import type { CollectionEntry } from "astro:content";
+import WorkCard from "./WorkCard.astro";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+
+const { projects } = Astro.props;
+---
+
+<div class="works-slider swiper">
+  <div class="swiper-wrapper">
+    {
+      projects.map((project) => (
+        <div class="swiper-slide h-full rounded-xxl shadow-lg shadow-black/5">
+          <WorkCard project={project} />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  /* Below `sm` Swiper is never initialized, so the cards fall back to a plain
+     vertical stack. Swiper's own base CSS still applies to these class names
+     even while it's torn down, so it has to be overridden here — the shadows
+     also need the container to stop clipping. */
+  @media (max-width: 639.98px) {
+    .works-slider {
+      overflow: visible;
+    }
+
+    .works-slider .swiper-wrapper {
+      flex-direction: column;
+      gap: 1.5rem;
+      height: auto;
+      /* Wins over any transform Swiper leaves inline mid-teardown. */
+      transform: none !important;
+    }
+
+    .works-slider .swiper-slide {
+      height: auto;
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  import type SwiperType from "swiper";
+  import "swiper/css";
+  import "swiper/css/effect-cards";
+
+  // Matches the `sm` breakpoint the stacked layout is keyed off of.
+  const SLIDER_MEDIA = "(min-width: 640px)";
+
+  const el = document.querySelector<HTMLElement>(".works-slider");
+
+  if (el) {
+    const mq = window.matchMedia(SLIDER_MEDIA);
+    let swiper: SwiperType | null = null;
+
+    const enable = async () => {
+      if (swiper) return;
+
+      const [{ default: Swiper }, { EffectCards, Keyboard, Mousewheel }] =
+        await Promise.all([import("swiper"), import("swiper/modules")]);
+
+      // The viewport can change while the chunks are in flight.
+      if (swiper || !mq.matches) return;
+
+      swiper = new Swiper(el, {
+        modules: [EffectCards, Keyboard, Mousewheel],
+        effect: "cards",
+        grabCursor: true,
+        keyboard: { enabled: true },
+        mousewheel: { enabled: true, forceToAxis: true },
+        cardsEffect: {
+          slideShadows: false,
+          perSlideOffset: 10,
+          perSlideRotate: 3,
+        },
+      });
+    };
+
+    const disable = () => {
+      if (!swiper) return;
+      // deleteInstance + cleanStyles, so the stacked layout starts from a
+      // clean slate.
+      swiper.destroy(true, true);
+      swiper = null;
+    };
+
+    const sync = () => {
+      if (mq.matches) {
+        void enable();
+        return;
+      }
+      disable();
+    };
+
+    sync();
+    mq.addEventListener("change", sync);
+  }
+</script>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import WorkCard from "../components/WorkCard.astro";
+import Section from "../components/global/Section.astro";
+import WorkCard from "../components/work/WorkCard.astro";
 import { getCollection } from "astro:content";
 
 const projects = (await getCollection("projects", ({ data }) => !data.draft)).sort(
@@ -9,13 +10,13 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft)).so
 ---
 
 <BaseLayout title="Works" description="A curated set of projects I love." favicon="works">
-  <section id="hero" class="py-12 text-center">
+  <Section id="hero" class="py-12 text-center">
     <h1 class="text-3xl font-bold sm:text-4xl">
       Curated set <span class="text-ink/50">of projects I love</span>
     </h1>
-  </section>
+  </Section>
 
-  <section class="mt-8 flex flex-col gap-6">
+  <Section class="mt-8" innerClass="flex flex-col gap-6">
     {projects.map((project) => <WorkCard project={project} />)}
-  </section>
+  </Section>
 </BaseLayout>

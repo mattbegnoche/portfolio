@@ -1,7 +1,10 @@
 ---
-import PillNav from "../components/PillNav.astro";
-import Footer from "../components/Footer.astro";
+import PillNav from "../components/global/PillNav.astro";
+import Footer from "../components/global/Footer.astro";
 import "../styles/global.css";
+
+// Page width is owned by <Section>, not <main>, so an individual section can
+// run its own background edge-to-edge.
 
 const faviconHrefs = {
   home: "/favicon-home.svg",
@@ -44,10 +47,10 @@ const {
     <title>{title} · Matthew Begnoche</title>
   </head>
   <body class="flex min-h-screen flex-col font-sans antialiased">
-    <main class="mx-auto w-full max-w-4xl flex-1 px-6 pt-30 pb-8">
+    <PillNav />
+    <main class="w-full flex-1 pb-8 overflow-clip">
       <slot />
     </main>
     <Footer />
-    <PillNav />
   </body>
 </html>

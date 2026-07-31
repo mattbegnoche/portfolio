@@ -1,5 +1,8 @@
 ---
-import Card from "./Card.astro";
+import Eyebrow from "../ui/Eyebrow.astro";
+import Button from "../ui/Button.astro";
+import Card from "../ui/Card.astro";
+import Section from "./Section.astro";
 
 const year = new Date().getFullYear();
 
@@ -16,27 +19,14 @@ const follow = [
 ];
 ---
 
-<footer class="mx-auto w-full max-w-4xl px-6 pt-16 pb-32">
+<Section as="footer" class="pt-16 pb-32">
   <div class="flex flex-col items-center gap-6 text-center">
-    <p class="font-mono text-xs text-ink/50 uppercase">Get in Touch</p>
+    <Eyebrow>Get in Touch</Eyebrow>
     <h2 class="text-3xl font-bold sm:text-4xl">Let's Connect</h2>
-    <a
-      href="mailto:mattbegnochedev@gmail.com?subject=Hello!"
-      class="inline-flex items-center gap-1.5 rounded-pill bg-accent px-6 py-3 text-sm font-bold text-white transition-colors duration-200 hover:bg-accent-dark"
-    >
+    <Button href="mailto:mattbegnochedev@gmail.com?subject=Hello!" size="lg">
       Start Project
-    </a>
+    </Button>
   </div>
-
-  <Card class="mt-8 flex flex-col items-center gap-2 p-10 text-center">
-    <p class="font-mono text-xs text-ink/50 uppercase">Connect</p>
-    <a
-      href="mailto:mattbegnochedev@gmail.com?subject=Hello!"
-      class="text-2xl font-bold wrap-break-word transition-colors duration-150 hover:text-accent"
-    >
-      mattbegnochedev@gmail.com
-    </a>
-  </Card>
 
   <Card class="mt-6 flex flex-col gap-12 p-10">
     <div class="flex flex-col gap-10 sm:flex-row sm:justify-between">
@@ -49,7 +39,7 @@ const follow = [
 
       <div class="flex gap-16">
         <div>
-          <p class="font-mono text-xs text-ink/50 uppercase">Menu</p>
+          <Eyebrow>Menu</Eyebrow>
           <ul class="mt-4 flex flex-col gap-2 text-lg font-bold">
             {
               menu.map((item) => (
@@ -66,7 +56,7 @@ const follow = [
           </ul>
         </div>
         <div>
-          <p class="font-mono text-xs text-ink/50 uppercase">Follow</p>
+          <Eyebrow>Follow</Eyebrow>
           <ul class="mt-4 flex flex-col gap-2 text-lg font-bold">
             {
               follow.map((item) => (
@@ -96,4 +86,4 @@ const follow = [
       >
     </div>
   </Card>
-</footer>
+</Section>

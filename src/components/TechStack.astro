@@ -1,4 +1,5 @@
 ---
+import Eyebrow from "./ui/Eyebrow.astro";
 const categories = [
   {
     label: "Frontend",
@@ -60,7 +61,7 @@ const categories = [
   {
     categories.map((category) => (
       <div>
-        <p class="font-mono text-xs text-ink/50 uppercase">{category.label}</p>
+        <Eyebrow>{category.label}</Eyebrow>
         <div class="mt-4 flex flex-col gap-4">
           {category.tools.map((tool) => (
             <div class="flex items-center gap-3">

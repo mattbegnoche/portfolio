@@ -1,5 +1,6 @@
 ---
-import Card from "./Card.astro";
+import Eyebrow from "./ui/Eyebrow.astro";
+import Card from "./ui/Card.astro";
 
 interface Skill {
   label: string;
@@ -14,7 +15,7 @@ const { title, skills } = Astro.props;
 ---
 
 <Card class="p-6">
-  <p class="font-mono text-xs text-ink/50 uppercase">{title}</p>
+  <Eyebrow>{title}</Eyebrow>
   <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
     {
       skills.map((skill) => (

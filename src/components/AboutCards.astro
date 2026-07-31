@@ -1,5 +1,7 @@
 ---
-import Card from "./Card.astro";
+import Eyebrow from "./ui/Eyebrow.astro";
+import StatusPill from "./ui/StatusPill.astro";
+import Card from "./ui/Card.astro";
 import ContributionGraph from "./ContributionGraph.astro";
 import LocationIcon from "./icons/LocationIcon.astro";
 import LocationTickIcon from "./icons/LocationTickIcon.astro";
@@ -12,23 +14,17 @@ const activePinIndex = 3;
   <Card
     class="flex flex-col justify-between gap-6 p-6 sm:col-span-3 sm:row-span-2"
   >
-    <p class="font-mono text-xs text-ink/50 uppercase">Matt Begnoche</p>
+    <Eyebrow>Matt Begnoche</Eyebrow>
     <h1 class="text-3xl font-bold">
       Full-stack JavaScript developer <span class="text-ink/50"
-        >that uses AI to build real-world applications</span
+        >that pilots AI to build real-world applications</span
       >
     </h1>
-    <span
-      class="inline-flex w-fit items-center gap-2 rounded-pill bg-paper px-4 py-2 font-mono text-xs text-ink/50 uppercase"
-      title="Available"
-    >
-      <span class="status-dot block h-2 w-2 rounded-full bg-green"></span>
-      Available for work
-    </span>
+    <StatusPill title="Available">Available for work</StatusPill>
   </Card>
 
   <Card class="flex flex-col justify-between gap-4 p-6 sm:col-span-3">
-    <p class="font-mono text-xs text-ink/50 uppercase">Based In</p>
+    <Eyebrow>Based In</Eyebrow>
     <p class="text-2xl font-bold">Norwalk, Iowa</p>
     <div class="flex items-center justify-center gap-2">
       {
@@ -44,7 +40,7 @@ const activePinIndex = 3;
   </Card>
 
   <Card class="flex flex-col gap-4 p-6 pr-0 pb-0 sm:col-span-3 overflow-clip">
-    <p class="font-mono text-xs text-ink/50 uppercase">Coding Since</p>
+    <Eyebrow>Coding Since</Eyebrow>
     <p class="text-2xl font-bold">January 2022</p>
     <div
       class="relative overflow-hidden rounded-xs border border-hairline bg-paper p-4 -mb-2 w-[110%] h-[110%]"
@@ -67,17 +63,17 @@ const activePinIndex = 3;
     </div>
   </Card>
 
-  <Card class="flex flex-col justify-between gap-6 p-6 sm:col-span-2">
-    <p class="font-mono text-xs text-ink/50 uppercase">Always Learning</p>
-    <p class="text-3xl font-bold">
-      <span class="text-ink/50">Exploring</span> Next.js &amp; TypeScript
-    </p>
+  <Card
+    class="flex flex-col justify-between gap-6 p-6 sm:col-span-2 overflow-clip"
+  >
+    <Eyebrow>GitHub Activity</Eyebrow>
+    <div class="w-[600%] self-end"><ContributionGraph /></div>
   </Card>
 
-  <Card
-    class="flex flex-col justify-between gap-6 p-6 sm:col-span-4 overflow-clip"
-  >
-    <p class="font-mono text-xs text-ink/50 uppercase">GitHub Activity</p>
-    <div class="w-[250%] self-end"><ContributionGraph /></div>
+  <Card class="flex flex-col justify-between gap-6 p-6 sm:col-span-4">
+    <Eyebrow>Always Learning</Eyebrow>
+    <p class="text-3xl font-bold">
+      <span class="text-ink/50">Exploring</span> Cloudflare Workers &amp; TypeScript
+    </p>
   </Card>
 </div>

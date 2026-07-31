@@ -1,6 +1,8 @@
 ---
+import Eyebrow from "../ui/Eyebrow.astro";
 import type { CollectionEntry } from "astro:content";
-import Card from "./Card.astro";
+import Card from "../ui/Card.astro";
+import Button from "../ui/Button.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -11,33 +13,36 @@ const { project, class: className } = Astro.props;
 const { title, description, type, year, cover } = project.data;
 ---
 
-<Card as="article" class:list={["h-full min-h-140 overflow-hidden", className]}>
-  <div class="flex h-full flex-col sm:flex-row">
-    <div class="flex flex-col justify-between gap-6 p-8 sm:flex-1">
+<Card
+  as="article"
+  class:list={[
+    "sm:pt-8 sm:pl-8 sm:pr-0 pl-6 pt-6 pr-6 overflow-clip",
+    className,
+  ]}
+>
+  <div class="flex h-full flex-col sm:h-140 sm:grid sm:grid-cols-3 sm:gap-6">
+    <div class="flex flex-col justify-end gap-6 pb-8 sm:flex-1">
       <div>
         <div class="flex items-center gap-3">
-          <span class="font-mono text-xs text-ink/50 uppercase">{type}</span>
+          <Eyebrow as="span">{type}</Eyebrow>
           <span class="font-mono text-xs text-ink/50">{year}</span>
         </div>
         <h3 class="mt-4 text-2xl font-bold">{title}</h3>
         <p class="mt-2 text-sm text-ink/60">{description}</p>
       </div>
 
-      <a
-        href={`/works/${project.id}`}
-        class="inline-flex w-fit items-center gap-1.5 rounded-pill bg-ink px-5 py-3 text-sm font-bold text-paper transition-opacity duration-200 hover:opacity-90"
-      >
-        Read More
-      </a>
+      <Button href={`/works/${project.id}`} variant="ink">Read More</Button>
     </div>
 
-    <div class="flex-1 sm:w-1/2 sm:flex-none">
+    <div
+      class="sm:rounded-tl-2xl sm:rounded-tr-none rounded-t-xs overflow-clip mt-8 sm:col-span-2"
+    >
       {
         cover ? (
           <img
             src={cover}
             alt=""
-            class="h-full min-h-48 w-full object-cover"
+            class="aspect-1440/900 object-cover object-top-left flex-none w-auto h-full block"
             loading="lazy"
           />
         ) : (

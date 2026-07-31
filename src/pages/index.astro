@@ -1,7 +1,10 @@
 ---
+import Eyebrow from "../components/ui/Eyebrow.astro";
+import Button from "../components/ui/Button.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/global/Section.astro";
 import AboutCards from "../components/AboutCards.astro";
-import WorksSlider from "../components/WorksSlider.astro";
+import WorksSlider from "../components/work/WorksSlider.astro";
 import TechStack from "../components/TechStack.astro";
 import { getCollection } from "astro:content";
 
@@ -11,33 +14,33 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
 ---
 
 <BaseLayout title="Home">
-  <section>
+  <Section id="hero" class="mt-8">
     <AboutCards />
-  </section>
+  </Section>
 
-  <section class="mt-16">
+  <Section class="mt-16">
     <div class="flex items-center justify-between">
       <div>
-        <p class="font-mono text-xs text-ink/50 uppercase">Projects</p>
+        <Eyebrow>Projects</Eyebrow>
         <h2 class="mt-2 text-2xl font-bold">Latest Projects</h2>
       </div>
-      <a
-        href="/works"
-        class="inline-flex items-center gap-1.5 rounded-pill bg-surface px-4 py-2 text-sm font-bold transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/10"
-      >
-        View All
-      </a>
+      <div class="hidden sm:block">
+        <Button href="/works" variant="surface" size="sm">View All</Button>
+      </div>
     </div>
     <div class="mt-6">
       <WorksSlider projects={projects} />
     </div>
-  </section>
+    <div class="mt-6 sm:hidden">
+      <Button href="/works" variant="surface">View All</Button>
+    </div>
+  </Section>
 
-  <section class="mt-16">
-    <p class="font-mono text-xs text-ink/50 uppercase">Tech Stack</p>
+  <Section class="mt-16">
+    <Eyebrow>Tech Stack</Eyebrow>
     <h2 class="mt-2 text-2xl font-bold">What I Use</h2>
     <div class="mt-6">
       <TechStack />
     </div>
-  </section>
+  </Section>
 </BaseLayout>

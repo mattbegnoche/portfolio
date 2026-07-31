@@ -1,7 +1,9 @@
 ---
+import Eyebrow from "../../components/ui/Eyebrow.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Card from "../../components/Card.astro";
-import QuoteBlock from "../../components/QuoteBlock.astro";
+import Section from "../../components/global/Section.astro";
+import Card from "../../components/ui/Card.astro";
+import QuoteBlock from "../../components/work/QuoteBlock.astro";
 import CloseIcon from "../../components/icons/CloseIcon.astro";
 import { getCollection, render } from "astro:content";
 
@@ -20,7 +22,7 @@ const { Content } = await render(project);
 ---
 
 <BaseLayout title={title} description={description} favicon="works">
-  <section id="hero" class="relative py-12">
+  <Section id="hero" class="py-12" innerClass="relative">
     <a
       href="/works"
       aria-label="Close"
@@ -34,40 +36,44 @@ const { Content } = await render(project);
       <h1 class="text-3xl font-bold">{title}</h1>
     </div>
     <p class="mt-3 max-w-xl text-ink/60">{description}</p>
-  </section>
+  </Section>
 
   {mockup && (
-    <section class="mb-10">
+    <Section class="mb-10">
       <img
         src={mockup}
         alt=""
         class="w-full rounded-xxl shadow-lg shadow-black/10"
         loading="lazy"
       />
-    </section>
+    </Section>
   )}
 
-  <Card as="section" rounded="lg" class="grid grid-cols-3 gap-4 p-6">
-    <div>
-      <p class="font-mono text-xs text-ink/50 uppercase">Type</p>
-      <p class="mt-1 font-bold">{type}</p>
-    </div>
-    <div>
-      <p class="font-mono text-xs text-ink/50 uppercase">Role</p>
-      <p class="mt-1 font-bold">{role}</p>
-    </div>
-    <div>
-      <p class="font-mono text-xs text-ink/50 uppercase">Year</p>
-      <p class="mt-1 font-bold">{year}</p>
-    </div>
-  </Card>
+  <Section>
+    <Card rounded="lg" class="grid grid-cols-3 gap-4 p-6">
+      <div>
+        <Eyebrow>Type</Eyebrow>
+        <p class="mt-1 font-bold">{type}</p>
+      </div>
+      <div>
+        <Eyebrow>Role</Eyebrow>
+        <p class="mt-1 font-bold">{role}</p>
+      </div>
+      <div>
+        <Eyebrow>Year</Eyebrow>
+        <p class="mt-1 font-bold">{year}</p>
+      </div>
+    </Card>
+  </Section>
 
-  <section class="content-body mt-10">
-    <Content />
-  </section>
+  <Section class="mt-10">
+    <div class="content-body">
+      <Content />
+    </div>
+  </Section>
 
   {(repoUrl || liveUrl) && (
-    <section class="mt-6 flex gap-3 font-mono text-sm">
+    <Section class="mt-6" innerClass="flex gap-3 font-mono text-sm">
       {repoUrl && (
         <a href={repoUrl} class="text-accent hover:underline">
           [Repo]
@@ -78,12 +84,45 @@ const { Content } = await render(project);
           [Live]
         </a>
       )}
-    </section>
+    </Section>
   )}
 
   {quote && attribution && (
-    <section class="mt-10">
+    <Section class="mt-10">
       <QuoteBlock quote={quote} attribution={attribution} avatar={avatar} />
-    </section>
+    </Section>
   )}
 </BaseLayout>
+
+<style>
+  /* Descendants are rendered by <Content /> and never carry this component's
+     scope attribute, so they have to be matched globally. */
+  .content-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: var(--color-ink);
+  }
+
+  .content-body :global(h3) {
+    margin-top: 0.5rem;
+    font-weight: 500;
+    font-size: 1.125rem;
+  }
+
+  .content-body :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .content-body :global(a) {
+    color: var(--color-accent);
+  }
+
+  .content-body :global(a:hover) {
+    text-decoration: underline;
+  }
+</style>

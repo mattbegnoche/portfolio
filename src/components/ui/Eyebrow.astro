@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/**
+ * Small uppercase mono label used above headings and as card metadata.
+ */
+type Props = HTMLAttributes<"p"> & {
+  as?: "p" | "span" | "div";
+};
+
+const { as: Tag = "p", class: className, ...rest }: Props = Astro.props;
+---
+
+<Tag {...rest} class:list={["font-mono text-xs text-ink/50 uppercase", className]}>
+  <slot />
+</Tag>
