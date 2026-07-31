@@ -8,7 +8,7 @@ tags: [Next.js, React, Postgres, Neon, Tailwind CSS, Radix UI, Vercel]
 repoUrl: https://github.com/mattbegnoche/FEM-Note-taking-web-app
 liveUrl: https://fem-note-taking-web-app.vercel.app/notes
 featured: true
-draft: true
+draft: false
 ---
 
 Originally scoped from a Frontend Mentor challenge and extended into a complete backend as a portfolio project. Notes lets a signed-in user create, edit, archive, tag, and search their own notes, with preferences (color theme, font theme) persisted per account. Every note and preference is scoped to the authenticated user and stored in Postgres — there's no mock data or local-only state once you're signed in.

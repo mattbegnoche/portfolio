@@ -14,7 +14,7 @@ const categories = (await getCollection("techStack")).sort(
         <Eyebrow>{category.label}</Eyebrow>
         <div class="mt-4 flex flex-col gap-4">
           {category.tools.map((tool) => (
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 pt-2 border-t border-t-ink/5">
               <img
                 src={tool.icon}
                 alt=""

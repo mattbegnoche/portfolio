@@ -51,6 +51,7 @@ const experience = defineCollection({
     employmentType: z.string(),
     period: z.string(),
     logo: z.string().optional(),
+    invert: z.boolean().default(false),
   }),
 });
 

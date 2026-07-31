@@ -8,9 +8,17 @@ interface Props {
   employmentType: string;
   period: string;
   logo?: string;
+  invert?: boolean;
 }
 
-const { title, org, employmentType, period, logo } = Astro.props;
+const {
+  title,
+  org,
+  employmentType,
+  period,
+  logo,
+  invert = false,
+} = Astro.props;
 ---
 
 <Card rounded="rounded-lg" class="flex items-center gap-4">
@@ -19,7 +27,10 @@ const { title, org, employmentType, period, logo } = Astro.props;
       <img
         src={logo}
         alt=""
-        class="h-10 w-10 shrink-0 rounded-xs object-contain"
+        class:list={[
+          "h-10 w-10 shrink-0 rounded-xs object-contain",
+          invert && "dark:invert",
+        ]}
         loading="lazy"
       />
     ) : (

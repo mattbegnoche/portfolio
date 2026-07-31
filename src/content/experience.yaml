@@ -1,7 +1,7 @@
 # Roles render in `order`; content collections don't preserve file order.
 - id: goguardian
   order: 1
-  title: Web Developer
+  title: Website Developer
   org: GoGuardian
   employmentType: Full-time
   period: Jun 2024 – Present
@@ -9,14 +9,16 @@
 
 - id: one-branding
   order: 2
-  title: Web Developer
+  title: Full Stack Developer / AI Engineer
   org: One Branding
   employmentType: Freelance
   period: Feb 2022 – Present
+  logo: /images/logos/onedsm.svg
 
 - id: iowa-national-guard
   order: 3
   title: Logistics Officer
-  org: Iowa National Guard
+  org: Iowa Army National Guard
   employmentType: Part-time
   period: Jun 2022 – Present
+  logo: /images/logos/us-army.svg
