@@ -3,6 +3,7 @@ import Eyebrow from "../ui/Eyebrow.astro";
 import Button from "../ui/Button.astro";
 import Card from "../ui/Card.astro";
 import Section from "./Section.astro";
+import StatusPill from "../ui/StatusPill.astro";
 
 const year = new Date().getFullYear();
 
@@ -20,70 +21,81 @@ const follow = [
 ---
 
 <Section as="footer" class="pt-16 pb-32">
-  <div class="flex flex-col items-center gap-6 text-center">
-    <Eyebrow>Get in Touch</Eyebrow>
-    <h2 class="text-3xl font-bold sm:text-4xl">Let's Connect</h2>
-    <Button href="mailto:mattbegnochedev@gmail.com?subject=Hello!" size="lg">
-      Start Project
-    </Button>
-  </div>
-
-  <Card class="mt-6 flex flex-col gap-12 p-10">
-    <div class="flex flex-col gap-10 sm:flex-row sm:justify-between">
-      <div>
-        <p class="text-lg font-bold">Matt Begnoche</p>
-        <p class="max-w-50 text-sm text-ink/60">
-          Full-stack JavaScript developer exploring the world of AI
+  <div class="flex flex-col gap-4 sm:grid sm:grid-cols-6">
+    <Card class="sm:col-span-6">
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-6">
+        <div class="text-center sm:text-left">
+          <Eyebrow>Get in Touch</Eyebrow>
+          <h2 class="mt-2 text-2xl font-bold">Let's Connect</h2>
+        </div>
+        <Button
+          href="mailto:mattbegnochedev@gmail.com?subject=Hello!"
+          size="lg"
+        >
+          Start Project
+        </Button>
+      </div>
+    </Card>
+    <Card class="sm:col-span-2">
+      <div class="flex flex-col gap-4 sm:justify-between h-full">
+        <Eyebrow>Matt Begnoche</Eyebrow>
+        <p class="text-2xl font-bold">
+          Full-stack JavaScript developer <span class="text-ink/50"
+            >that pilots AI to build real-world applications</span
+          >
         </p>
+        <StatusPill title="Available">Available for work</StatusPill>
       </div>
-
-      <div class="flex gap-16">
-        <div>
-          <Eyebrow>Menu</Eyebrow>
-          <ul class="mt-4 flex flex-col gap-2 text-lg font-bold">
-            {
-              menu.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    class="transition-colors duration-150 hover:text-accent"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <div>
-          <Eyebrow>Follow</Eyebrow>
-          <ul class="mt-4 flex flex-col gap-2 text-lg font-bold">
-            {
-              follow.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="transition-colors duration-150 hover:text-accent"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
+    </Card>
+    <Card padding="p-10" class="flex flex-col gap-12 h-full sm:col-span-4">
+      <div class="flex flex-col gap-10 sm:flex-row sm:justify-between h-full">
+        <div class="flex gap-16">
+          <div>
+            <Eyebrow>Menu</Eyebrow>
+            <ul class="mt-4 flex flex-col gap-2 text-lg font-bold">
+              {
+                menu.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      class="transition-colors duration-150 hover:text-accent"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div>
+            <Eyebrow>Follow</Eyebrow>
+            <ul class="mt-4 flex flex-col gap-2 text-lg font-bold">
+              {
+                follow.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="transition-colors duration-150 hover:text-accent"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
-
-    <div
-      class="flex flex-col gap-2 font-mono text-xs text-ink/50 sm:flex-row sm:items-center sm:justify-between"
-    >
-      <p>&copy; {year}, Matt Begnoche Dev</p>
-      <a href="#hero" class="transition-colors duration-150 hover:text-accent"
-        >Back to Top</a
+      <div
+        class="flex flex-col gap-2 font-mono text-xs text-ink/50 sm:flex-row sm:items-center sm:justify-between"
       >
-    </div>
-  </Card>
+        <p>&copy; {year}, Matt Begnoche Dev</p>
+        <a href="#hero" class="transition-colors duration-150 hover:text-accent"
+          >Back to Top</a
+        >
+      </div>
+    </Card>
+  </div>
 </Section>

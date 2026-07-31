@@ -12,7 +12,7 @@ const activePinIndex = 3;
 
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-6">
   <Card
-    class="flex flex-col justify-between gap-6 p-6 sm:col-span-3 sm:row-span-2"
+    class="flex flex-col justify-between gap-6 sm:col-span-3 sm:row-span-2"
   >
     <Eyebrow>Matt Begnoche</Eyebrow>
     <h1 class="text-3xl font-bold">
@@ -23,7 +23,7 @@ const activePinIndex = 3;
     <StatusPill title="Available">Available for work</StatusPill>
   </Card>
 
-  <Card class="flex flex-col justify-between gap-4 p-6 sm:col-span-3">
+  <Card class="flex flex-col justify-between gap-4 sm:col-span-3">
     <Eyebrow>Based In</Eyebrow>
     <p class="text-2xl font-bold">Norwalk, Iowa</p>
     <div class="flex items-center justify-center gap-2">
@@ -39,7 +39,10 @@ const activePinIndex = 3;
     </div>
   </Card>
 
-  <Card class="flex flex-col gap-4 p-6 pr-0 pb-0 sm:col-span-3 overflow-clip">
+  <Card
+    padding="p-6 pr-0 pb-0"
+    class="flex flex-col gap-4 sm:col-span-3 overflow-clip"
+  >
     <Eyebrow>Coding Since</Eyebrow>
     <p class="text-2xl font-bold">January 2022</p>
     <div
@@ -64,13 +67,13 @@ const activePinIndex = 3;
   </Card>
 
   <Card
-    class="flex flex-col justify-between gap-6 p-6 sm:col-span-2 overflow-clip"
+    class="flex flex-col justify-between gap-6 sm:col-span-2 overflow-clip"
   >
     <Eyebrow>GitHub Activity</Eyebrow>
     <div class="w-[600%] self-end"><ContributionGraph /></div>
   </Card>
 
-  <Card class="flex flex-col justify-between gap-6 p-6 sm:col-span-4">
+  <Card class="flex flex-col justify-between gap-6 sm:col-span-4">
     <Eyebrow>Always Learning</Eyebrow>
     <p class="text-3xl font-bold">
       <span class="text-ink/50">Exploring</span> Cloudflare Workers &amp; TypeScript

@@ -1,36 +1,30 @@
 ---
-const roundedClass = {
-  xxxs: "rounded-xxxs",
-  xxs: "rounded-xxs",
-  xs: "rounded-xs",
-  sm: "rounded-sm",
-  m: "rounded-m",
-  lg: "rounded-lg",
-  xl: "rounded-xl",
-  xxl: "rounded-xxl",
-} as const;
+import type { HTMLAttributes } from "astro/types";
 
-type Radius = keyof typeof roundedClass;
-
-interface Props {
+/**
+ * Surface panel.
+ *
+ * `rounded` and `padding` take raw Tailwind classes, so they accept responsive
+ * variants (`padding="p-6 sm:p-10"`). Passing one *replaces* the default rather
+ * than sitting alongside it — two competing utilities of equal specificity are
+ * resolved by stylesheet order, not by class attribute order, so `p-4` would
+ * otherwise silently lose to a baked-in `p-6`.
+ */
+type Props = HTMLAttributes<"div"> & {
   as?: "div" | "article" | "section";
-  rounded?: Radius;
-  class?: string;
-}
+  rounded?: string;
+  padding?: string;
+};
 
 const {
   as: Tag = "div",
-  rounded = "xxl",
+  rounded = "rounded-xxl",
+  padding = "p-6",
   class: className,
+  ...rest
 }: Props = Astro.props;
 ---
 
-<Tag
-  class:list={[
-    roundedClass[rounded],
-    "bg-surface transition-shadow duration-200 hover:shadow-lg hover:shadow-black/5",
-    className,
-  ]}
->
+<Tag {...rest} class:list={[rounded, padding, "bg-surface ", className]}>
   <slot />
 </Tag>

@@ -18,7 +18,10 @@ const categories = (await getCollection("techStack")).sort(
               <img
                 src={tool.icon}
                 alt=""
-                class:list={["h-8 w-8 rounded-xxs", tool.invert && "dark:invert"]}
+                class:list={[
+                  "h-8 w-8 rounded-xxs",
+                  tool.invert && "dark:invert",
+                ]}
                 loading="lazy"
               />
               <div>

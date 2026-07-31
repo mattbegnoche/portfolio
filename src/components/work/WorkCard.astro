@@ -15,10 +15,8 @@ const { title, description, type, year, cover } = project.data;
 
 <Card
   as="article"
-  class:list={[
-    "sm:pt-8 sm:pl-8 sm:pr-0 pl-6 pt-6 pr-6 overflow-clip",
-    className,
-  ]}
+  padding="pt-6 pr-6 pl-6 sm:pt-8 sm:pl-8 sm:pr-0"
+  class:list={["overflow-clip", className]}
 >
   <div class="flex h-full flex-col sm:h-140 sm:grid sm:grid-cols-3 sm:gap-6">
     <div class="flex flex-col justify-end gap-6 pb-8 sm:flex-1">
