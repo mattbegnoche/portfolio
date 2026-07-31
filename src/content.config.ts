@@ -20,6 +20,7 @@ const projects = defineCollection({
     repoUrl: z.url().optional(),
     liveUrl: z.url().optional(),
     featured: z.boolean().default(false),
+    draft: z.boolean().default(false),
   }),
 });
 

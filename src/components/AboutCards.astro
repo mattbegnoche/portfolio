@@ -1,5 +1,6 @@
 ---
 import Card from "./Card.astro";
+import ContributionGraph from "./ContributionGraph.astro";
 import LocationIcon from "./icons/LocationIcon.astro";
 import LocationTickIcon from "./icons/LocationTickIcon.astro";
 
@@ -9,19 +10,21 @@ const activePinIndex = 3;
 
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-6">
   <Card
-    class="flex flex-col justify-between gap-6 p-6 sm:col-span-3 sm:row-span-2 pb-0"
+    class="flex flex-col justify-between gap-6 p-6 sm:col-span-3 sm:row-span-2"
   >
-    <p class="text-3xl font-bold">
-      Full-stack developer <span class="text-ink/50"
-        >with a love for clean UI and fast apps</span
+    <p class="font-mono text-xs text-ink/50 uppercase">Matt Begnoche</p>
+    <h1 class="text-3xl font-bold">
+      Full-stack JavaScript developer <span class="text-ink/50"
+        >that uses AI to build real-world applications</span
       >
-    </p>
-    <img
-      src="/images/memoji/intro.avif"
-      alt=""
-      class="h-70 w-70 rounded-xl object-cover mx-auto"
-      loading="lazy"
-    />
+    </h1>
+    <span
+      class="inline-flex w-fit items-center gap-2 rounded-pill bg-paper px-4 py-2 font-mono text-xs text-ink/50 uppercase"
+      title="Available"
+    >
+      <span class="status-dot block h-2 w-2 rounded-full bg-green"></span>
+      Available for work
+    </span>
   </Card>
 
   <Card class="flex flex-col justify-between gap-4 p-6 sm:col-span-3">
@@ -65,26 +68,16 @@ const activePinIndex = 3;
   </Card>
 
   <Card class="flex flex-col justify-between gap-6 p-6 sm:col-span-2">
-    <p class="font-mono text-xs text-ink/50 uppercase">What I Do</p>
+    <p class="font-mono text-xs text-ink/50 uppercase">Always Learning</p>
     <p class="text-3xl font-bold">
-      Focused on fast builds, clean code, and <span class="text-ink/50"
-        >smart design</span
-      >
+      <span class="text-ink/50">Exploring</span> Next.js &amp; TypeScript
     </p>
   </Card>
 
-  <Card class="flex flex-col justify-between gap-6 p-6 sm:col-span-4">
-    <p class="font-mono text-xs text-ink/50 uppercase">Always Learning</p>
-    <div class="flex items-center justify-between gap-4">
-      <p class="text-3xl font-bold">
-        <span class="text-ink/50">Exploring</span> Next.js &amp; TypeScript
-      </p>
-      <img
-        src="/images/memoji/growth.avif"
-        alt=""
-        class="h-16 w-16 rounded-full object-cover"
-        loading="lazy"
-      />
-    </div>
+  <Card
+    class="flex flex-col justify-between gap-6 p-6 sm:col-span-4 overflow-clip"
+  >
+    <p class="font-mono text-xs text-ink/50 uppercase">GitHub Activity</p>
+    <div class="w-[250%] self-end"><ContributionGraph /></div>
   </Card>
 </div>

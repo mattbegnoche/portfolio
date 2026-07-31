@@ -7,6 +7,7 @@ year: "2026"
 tags: [Swift, SwiftUI]
 repoUrl: https://github.com/mattbegnoche/LlamaWhisperer
 featured: true
+draft: true
 ---
 
 A WisprFlow alternative. Press a hotkey, speak, press it again: your words are transcribed by Whisper, cleaned up by a local LLM via Ollama (punctuation, capitalization, filler-word removal), and pasted straight into whatever app has focus.

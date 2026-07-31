@@ -3,12 +3,23 @@ import PillNav from "../components/PillNav.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 
+const faviconHrefs = {
+  home: "/favicon-home.svg",
+  works: "/favicon-works.svg",
+  about: "/favicon-about.svg",
+} as const;
+
 interface Props {
   title: string;
   description?: string;
+  favicon?: keyof typeof faviconHrefs;
 }
 
-const { title, description = "Matthew Begnoche — software engineer" } = Astro.props;
+const {
+  title,
+  description = "Matthew Begnoche — software engineer",
+  favicon = "home",
+} = Astro.props;
 ---
 
 <html lang="en">
@@ -26,16 +37,14 @@ const { title, description = "Matthew Begnoche — software engineer" } = Astro.
       })();
     </script>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href={faviconHrefs[favicon]} />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title} · Matthew Begnoche</title>
   </head>
   <body class="flex min-h-screen flex-col font-sans antialiased">
-    <main class="mx-auto w-full max-w-4xl flex-1 px-6 pt-28 pb-8">
+    <main class="mx-auto w-full max-w-4xl flex-1 px-6 pt-30 pb-8">
       <slot />
     </main>
     <Footer />

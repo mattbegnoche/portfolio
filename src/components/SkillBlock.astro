@@ -2,7 +2,6 @@
 import Card from "./Card.astro";
 
 interface Skill {
-  emoji: string;
   label: string;
 }
 
@@ -19,10 +18,7 @@ const { title, skills } = Astro.props;
   <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
     {
       skills.map((skill) => (
-        <li class="flex items-center gap-2 text-sm">
-          <span aria-hidden="true">{skill.emoji}</span>
-          {skill.label}
-        </li>
+        <li class="flex items-center gap-2 text-sm">{skill.label}</li>
       ))
     }
   </ul>

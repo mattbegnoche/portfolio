@@ -3,9 +3,9 @@ const roundedClass = {
   xxxs: "rounded-xxxs",
   xxs: "rounded-xxs",
   xs: "rounded-xs",
-  s: "rounded-s",
+  sm: "rounded-sm",
   m: "rounded-m",
-  l: "rounded-l",
+  lg: "rounded-lg",
   xl: "rounded-xl",
   xxl: "rounded-xxl",
 } as const;
@@ -25,6 +25,12 @@ const {
 }: Props = Astro.props;
 ---
 
-<Tag class:list={[roundedClass[rounded], "bg-surface", className]}>
+<Tag
+  class:list={[
+    roundedClass[rounded],
+    "bg-surface transition-shadow duration-200 hover:shadow-lg hover:shadow-black/5",
+    className,
+  ]}
+>
   <slot />
 </Tag>

@@ -9,10 +9,10 @@ const menu = [
   { href: "/about", label: "About" },
 ];
 
-// TODO: swap in real profile URLs once you have them.
 const follow = [
-  { href: "#", label: "X (Twitter)" },
-  { href: "#", label: "LinkedIn" },
+  { href: "https://x.com/MattBegnocheDev", label: "X (Twitter)" },
+  { href: "https://www.linkedin.com/in/matt-begnoche/", label: "LinkedIn" },
+  { href: "https://github.com/mattbegnoche", label: "GitHub" },
 ];
 ---
 
@@ -40,19 +40,11 @@ const follow = [
 
   <Card class="mt-6 flex flex-col gap-12 p-10">
     <div class="flex flex-col gap-10 sm:flex-row sm:justify-between">
-      <div class="flex flex-col gap-4">
-        <div>
-          <p class="text-lg font-bold">Hi, I'm Matt.</p>
-          <p class="max-w-50 text-sm text-ink/60">
-            I press buttons and interfaces happen
-          </p>
-        </div>
-        <img
-          src="/images/memoji/hero.avif"
-          alt=""
-          class="h-36 w-36 rounded-xl object-cover"
-          loading="lazy"
-        />
+      <div>
+        <p class="text-lg font-bold">Matt Begnoche</p>
+        <p class="max-w-50 text-sm text-ink/60">
+          Full-stack JavaScript developer exploring the world of AI
+        </p>
       </div>
 
       <div class="flex gap-16">
@@ -81,6 +73,8 @@ const follow = [
                 <li>
                   <a
                     href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     class="transition-colors duration-150 hover:text-accent"
                   >
                     {item.label}

@@ -23,9 +23,9 @@
   --radius-xxxs: 8px;
   --radius-xxs: 10px;
   --radius-xs: 12px;
-  --radius-s: 16px;
+  --radius-sm: 16px;
   --radius-m: 18px;
-  --radius-l: 24px;
+  --radius-lg: 24px;
   --radius-xl: 28px;
   --radius-xxl: 32px;
   --radius-pill: 1000px;
@@ -72,7 +72,7 @@ body {
   text-decoration: underline;
 }
 
-.emoji-pill {
+.tag-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
@@ -168,7 +168,10 @@ body {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    /* Duplicated content is offset by 50% of total width *plus* the single
+       seam gap between the two copies, so the "to" state must overshoot -50%
+       by half that gap for the loop point to land exactly one period later. */
+    transform: translateX(calc(-50% - 0.375rem));
   }
 }
 
@@ -186,9 +189,11 @@ body {
   0%,
   100% {
     opacity: 1;
+    transform: scale(1.15);
   }
   50% {
     opacity: 0;
+    transform: scale(0);
   }
 }
 

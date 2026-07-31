@@ -11,12 +11,12 @@ const { project, class: className } = Astro.props;
 const { title, description, type, year, cover } = project.data;
 ---
 
-<Card as="article" class:list={["h-full overflow-hidden", className]}>
+<Card as="article" class:list={["h-full min-h-140 overflow-hidden", className]}>
   <div class="flex h-full flex-col sm:flex-row">
     <div class="flex flex-col justify-between gap-6 p-8 sm:flex-1">
       <div>
         <div class="flex items-center gap-3">
-          <span class="emoji-pill pill-cloud-blue">{type}</span>
+          <span class="font-mono text-xs text-ink/50 uppercase">{type}</span>
           <span class="font-mono text-xs text-ink/50">{year}</span>
         </div>
         <h3 class="mt-4 text-2xl font-bold">{title}</h3>

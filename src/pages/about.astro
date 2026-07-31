@@ -5,25 +5,25 @@ import ExperienceBlock from "../components/ExperienceBlock.astro";
 import ValueBlock from "../components/ValueBlock.astro";
 
 const hardSkills = [
-  { emoji: "💻", label: "Web Development" },
-  { emoji: "🧩", label: "No-Code Tools" },
-  { emoji: "🎨", label: "UI/UX & Design" },
-  { emoji: "🗂️", label: "CMS Integration" },
-  { emoji: "🔍", label: "SEO Best Practices" },
-  { emoji: "⚡", label: "Speed Optimization" },
-  { emoji: "🧱", label: "Design Systems" },
-  { emoji: "🔁", label: "CI/CD Basics" },
+  { label: "Web Development" },
+  { label: "No-Code Tools" },
+  { label: "UI/UX & Design" },
+  { label: "CMS Integration" },
+  { label: "SEO Best Practices" },
+  { label: "Speed Optimization" },
+  { label: "Design Systems" },
+  { label: "CI/CD Basics" },
 ];
 
 const softSkills = [
-  { emoji: "💬", label: "Communication" },
-  { emoji: "🧠", label: "Problem-Solving" },
-  { emoji: "🤝", label: "Collaboration" },
-  { emoji: "⏱️", label: "Time Management" },
-  { emoji: "💡", label: "Creativity" },
-  { emoji: "✅", label: "Accountability" },
-  { emoji: "🔎", label: "Curiosity" },
-  { emoji: "🌱", label: "Adaptability" },
+  { label: "Communication" },
+  { label: "Problem-Solving" },
+  { label: "Collaboration" },
+  { label: "Time Management" },
+  { label: "Creativity" },
+  { label: "Accountability" },
+  { label: "Curiosity" },
+  { label: "Adaptability" },
 ];
 
 const experience = [
@@ -49,19 +49,19 @@ const experience = [
 ];
 
 const values = [
-  { emoji: "🧘", title: "Simplicity", description: "Clarity over complexity" },
-  { emoji: "⚡", title: "Efficiency", description: "Fast, but never rushed" },
-  { emoji: "♿", title: "Accessibility", description: "Built for real people" },
-  { emoji: "🎨", title: "Aesthetics", description: "Design that feels right" },
+  { title: "Simplicity", description: "Clarity over complexity" },
+  { title: "Efficiency", description: "Fast, but never rushed" },
+  { title: "Accessibility", description: "Built for real people" },
+  { title: "Aesthetics", description: "Design that feels right" },
 ];
 ---
 
 <BaseLayout
   title="About"
   description="I'm Matt — a developer blending code, clarity, and creativity to craft scalable solutions."
+  favicon="about"
 >
   <section id="hero" class="py-12 text-center">
-    <span aria-hidden="true" class="text-2xl">🙂</span>
     <h1 class="mt-3 text-3xl font-bold sm:text-4xl">
       I design and build <span class="text-ink/50">fast, functional, and elegant experiences</span>
     </h1>
