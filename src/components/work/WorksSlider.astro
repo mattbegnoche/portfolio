@@ -1,23 +1,49 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import WorkCard from "./WorkCard.astro";
+import ArrowLeftIcon from "../icons/ArrowLeftIcon.astro";
+import ArrowRightIcon from "../icons/ArrowRightIcon.astro";
 
 interface Props {
   projects: CollectionEntry<"projects">[];
 }
 
 const { projects } = Astro.props;
+
+const arrowClass =
+  "grid size-10 place-items-center rounded-full border border-hairline bg-surface text-ink transition duration-200 hover:bg-black/5 dark:hover:bg-white/10 disabled:pointer-events-none disabled:opacity-30";
 ---
 
-<div class="works-slider swiper">
-  <div class="swiper-wrapper">
-    {
-      projects.map((project) => (
-        <div class="swiper-slide h-full rounded-xxl shadow-lg shadow-black/5">
-          <WorkCard project={project} />
-        </div>
-      ))
-    }
+<div class="works-slider-root">
+  <div class="works-slider swiper">
+    <div class="swiper-wrapper">
+      {
+        projects.map((project) => (
+          <div class="swiper-slide h-full rounded-xxl shadow-lg shadow-black/5">
+            <WorkCard project={project} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Only shown from `sm` up, where Swiper is actually initialized. -->
+  <div class="mt-6 hidden items-center justify-center gap-4 sm:flex">
+    <button
+      type="button"
+      class:list={["slider-prev", arrowClass]}
+      aria-label="Previous project"
+    >
+      <ArrowLeftIcon />
+    </button>
+    <div class="slider-bullets flex items-center justify-center gap-2"></div>
+    <button
+      type="button"
+      class:list={["slider-next", arrowClass]}
+      aria-label="Next project"
+    >
+      <ArrowRightIcon />
+    </button>
   </div>
 </div>
 
@@ -44,6 +70,36 @@ const { projects } = Astro.props;
       transform: none !important;
     }
   }
+
+  /* Bullets are generated at runtime, so they sit outside Astro's scoping.
+     Swiper's own pagination stylesheet is deliberately not imported: it
+     absolutely positions the container, and here it's part of a static row. */
+  .slider-bullets :global(.swiper-pagination-bullet) {
+    height: 8px;
+    width: 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-ink);
+    opacity: 0.2;
+    cursor: pointer;
+    transition:
+      width 200ms,
+      opacity 200ms,
+      background-color 200ms;
+  }
+
+  .slider-bullets :global(.swiper-pagination-bullet-active) {
+    width: 24px;
+    background-color: var(--color-accent);
+    opacity: 1;
+  }
+
+  /* A single slide leaves nothing to navigate to — Swiper flags that with its
+     lock classes. */
+  .slider-bullets.swiper-pagination-lock,
+  .slider-prev.swiper-button-lock,
+  .slider-next.swiper-button-lock {
+    display: none;
+  }
 </style>
 
 <script>
@@ -54,36 +110,94 @@ const { projects } = Astro.props;
   // Matches the `sm` breakpoint the stacked layout is keyed off of.
   const SLIDER_MEDIA = "(min-width: 640px)";
 
-  const el = document.querySelector<HTMLElement>(".works-slider");
+  // How much of the slider has to be on screen before it takes over the arrow
+  // keys.
+  const KEYBOARD_VISIBILITY_THRESHOLD = 0.5;
 
-  if (el) {
+  const setup = (root: HTMLElement) => {
+    const el = root.querySelector<HTMLElement>(".works-slider");
+    const prevEl = root.querySelector<HTMLElement>(".slider-prev");
+    const nextEl = root.querySelector<HTMLElement>(".slider-next");
+    const paginationEl = root.querySelector<HTMLElement>(".slider-bullets");
+
+    if (!el) return;
+
     const mq = window.matchMedia(SLIDER_MEDIA);
     let swiper: SwiperType | null = null;
+    let visibility: IntersectionObserver | null = null;
+
+    // Swiper's own `onlyInViewport` guard measures the slider in document
+    // coordinates but compares against the viewport size, so it reads as
+    // off-screen once the page is scrolled past one viewport — which is where
+    // the slider lives on both pages. Track visibility here instead, so the
+    // arrow keys reach the slider when it's on screen and are left alone for
+    // the page when it isn't.
+    const watchVisibility = (instance: SwiperType) => {
+      visibility = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            instance.keyboard.enable();
+            return;
+          }
+          instance.keyboard.disable();
+        },
+        { threshold: KEYBOARD_VISIBILITY_THRESHOLD },
+      );
+      visibility.observe(el);
+    };
 
     const enable = async () => {
       if (swiper) return;
 
-      const [{ default: Swiper }, { EffectCards, Keyboard, Mousewheel }] =
-        await Promise.all([import("swiper"), import("swiper/modules")]);
+      const [
+        { default: Swiper },
+        { A11y, EffectCards, Keyboard, Mousewheel, Navigation, Pagination },
+      ] = await Promise.all([import("swiper"), import("swiper/modules")]);
 
       // The viewport can change while the chunks are in flight.
       if (swiper || !mq.matches) return;
 
       swiper = new Swiper(el, {
-        modules: [EffectCards, Keyboard, Mousewheel],
+        modules: [
+          A11y,
+          EffectCards,
+          Keyboard,
+          Mousewheel,
+          Navigation,
+          Pagination,
+        ],
         effect: "cards",
         grabCursor: true,
-        keyboard: { enabled: true },
+        // Overrides the module's generic "slide" wording, matching the labels
+        // already on the buttons.
+        a11y: {
+          prevSlideMessage: "Previous project",
+          nextSlideMessage: "Next project",
+          paginationBulletMessage: "Go to project {{index}}",
+        },
+        keyboard: {
+          enabled: true,
+          onlyInViewport: false,
+          // Leave PageUp/PageDown to the page.
+          pageUpDown: false,
+        },
         mousewheel: { enabled: true, forceToAxis: true },
+        navigation: { prevEl, nextEl },
+        pagination: { el: paginationEl, clickable: true },
         cardsEffect: {
           slideShadows: false,
           perSlideOffset: 10,
           perSlideRotate: 3,
         },
       });
+
+      watchVisibility(swiper);
     };
 
     const disable = () => {
+      visibility?.disconnect();
+      visibility = null;
+
       if (!swiper) return;
       // deleteInstance + cleanStyles, so the stacked layout starts from a
       // clean slate.
@@ -101,5 +215,9 @@ const { projects } = Astro.props;
 
     sync();
     mq.addEventListener("change", sync);
-  }
+  };
+
+  document
+    .querySelectorAll<HTMLElement>(".works-slider-root")
+    .forEach((root) => setup(root));
 </script>
