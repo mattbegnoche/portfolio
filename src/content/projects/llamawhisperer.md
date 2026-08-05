@@ -1,10 +1,11 @@
 ---
 title: LlamaWhisperer
 description: A macOS menu bar dictation app that runs 100% locally — no cloud APIs, no subscriptions, works offline.
-type: Personal Project
+type: Portfolio
 role: Developer
 year: "2026"
 tags: [Swift, SwiftUI]
+cover: /images/works/llamawhisperer/LlamaWhisperer.webp
 repoUrl: https://github.com/mattbegnoche/LlamaWhisperer
 featured: true
 draft: false

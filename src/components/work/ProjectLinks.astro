@@ -1,0 +1,37 @@
+---
+/**
+ * External links for a project. Renders nothing when none are set, so callers
+ * don't have to guard.
+ */
+interface Props {
+  repoUrl?: string;
+  liveUrl?: string;
+  sandboxUrl?: string;
+  class?: string;
+}
+
+const { repoUrl, liveUrl, sandboxUrl, class: className } = Astro.props;
+
+const links = [
+  { label: "[Repo]", href: repoUrl },
+  { label: "[Live]", href: liveUrl },
+  { label: "[Sandbox]", href: sandboxUrl },
+].filter((link) => link.href);
+---
+
+{
+  links.length > 0 && (
+    <div class:list={["flex gap-3 font-mono text-sm", className]}>
+      {links.map(({ label, href }) => (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent hover:underline"
+        >
+          {label}
+        </a>
+      ))}
+    </div>
+  )
+}

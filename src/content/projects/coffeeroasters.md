@@ -1,12 +1,11 @@
 ---
 title: Coffeeroasters
 description: Minimalist website for modern gallery, with bold type and smooth navigation.
-type: Art & Culture
+type: Portfolio
 role: Developer
 year: "2025"
 icon: /images/works/coffeeroasters/icon.svg
 cover: /images/works/coffeeroasters/cover.avif
-mockup: /images/works/coffeeroasters/mockup.avif
 featured: false
 ---
 

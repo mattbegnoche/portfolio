@@ -22,18 +22,14 @@ const [skills, experience, values] = await Promise.all([
   description="I'm Matt — a developer blending code, clarity, and creativity to craft scalable solutions."
   favicon="about"
 >
-  <Section id="hero" class="py-12 text-center">
-    <h1 class="mt-3 text-3xl font-bold sm:text-4xl">
-      I design and build <span class="text-ink/50">fast, functional, and elegant experiences</span>
-    </h1>
-  </Section>
-
-  <Section class="mt-8">
+  <Section class="mt-12">
     <Eyebrow>Introduction</Eyebrow>
-    <h2 class="mt-2 max-w-2xl text-2xl font-bold">
-      I'm a web developer crafting fast, accessible, and user-first experiences – blending code with
-      thoughtful design.
-    </h2>
+    <h1 class="mt-2 max-w-2xl text-3xl font-bold">
+      I'm a Full-stack JavaScript developer crafting fast, accessible, and
+      user-first experiences <span class="text-ink/50">
+        – blending code with thoughtful design.</span
+      >
+    </h1>
     <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
       {skills.map(({ data }) => <SkillBlock {...data} />)}
     </div>

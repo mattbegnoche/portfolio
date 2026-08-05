@@ -4,7 +4,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Section from "../../components/global/Section.astro";
 import Card from "../../components/ui/Card.astro";
 import QuoteBlock from "../../components/work/QuoteBlock.astro";
-import CloseIcon from "../../components/icons/CloseIcon.astro";
+import ProjectLinks from "../../components/work/ProjectLinks.astro";
+import Button from "../../components/ui/Button.astro";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -16,41 +17,55 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, description, type, role, year, icon, mockup, quote, attribution, avatar, repoUrl, liveUrl } =
-  project.data;
+const {
+  title,
+  description,
+  type,
+  role,
+  year,
+  icon,
+  cover,
+  quote,
+  attribution,
+  avatar,
+  tags,
+  repoUrl,
+  liveUrl,
+  sandboxUrl,
+} = project.data;
 const { Content } = await render(project);
 ---
 
 <BaseLayout title={title} description={description} favicon="works">
-  <Section id="hero" class="py-12" innerClass="relative">
-    <a
-      href="/works"
-      aria-label="Close"
-      class="absolute top-0 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-surface transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/10"
-    >
-      <CloseIcon class="h-5 w-5" />
-    </a>
-
-    <div class="flex items-center gap-3">
-      {icon && <img src={icon} alt="" class="h-10 w-10 rounded-xs object-contain" />}
-      <h1 class="text-3xl font-bold">{title}</h1>
+  <Section id="hero" class="py-12 text-center">
+    <div class="flex flex-col items-center">
+      {
+        icon && (
+          <img src={icon} alt="" class="h-24 w-24 rounded-xs object-contain " />
+        )
+      }
+      <h1 class="text-3xl font-bold mt-3">{title}</h1>
+      <p class="mt-3 max-w-[40ch] text-ink/60">{description}</p>
     </div>
-    <p class="mt-3 max-w-xl text-ink/60">{description}</p>
   </Section>
 
-  {mockup && (
-    <Section class="mb-10">
-      <img
-        src={mockup}
-        alt=""
-        class="w-full rounded-xxl shadow-lg shadow-black/10"
-        loading="lazy"
-      />
-    </Section>
-  )}
+  {
+    cover && (
+      <Section class="mb-14 ">
+        <div class="relative">
+          <div class="rounded-xl absolute bg-surface translate-y-6 inset-0 mx-4 " />
+          <img
+            src={cover}
+            alt=""
+            class="w-full rounded-xl shadow-2xl shadow-black/10 relative "
+          />
+        </div>
+      </Section>
+    )
+  }
 
   <Section>
-    <Card rounded="rounded-lg" class="grid grid-cols-3 gap-4">
+    <Card rounded="rounded-lg" class="grid sm:grid-cols-3 gap-4">
       <div>
         <Eyebrow>Type</Eyebrow>
         <p class="mt-1 font-bold">{type}</p>
@@ -63,6 +78,21 @@ const { Content } = await render(project);
         <Eyebrow>Year</Eyebrow>
         <p class="mt-1 font-bold">{year}</p>
       </div>
+      {
+        tags && (
+          <div class="sm:col-span-3">
+            <Eyebrow>Tags</Eyebrow>
+            <p class="mt-1 font-bold">
+              {tags.map((tag, i) => (
+                <span>
+                  {tag}
+                  {i + 1 < tags.length ? ", " : ""}
+                </span>
+              ))}
+            </p>
+          </div>
+        )
+      }
     </Card>
   </Section>
 
@@ -72,26 +102,25 @@ const { Content } = await render(project);
     </div>
   </Section>
 
-  {(repoUrl || liveUrl) && (
-    <Section class="mt-6" innerClass="flex gap-3 font-mono text-sm">
-      {repoUrl && (
-        <a href={repoUrl} class="text-accent hover:underline">
-          [Repo]
-        </a>
-      )}
-      {liveUrl && (
-        <a href={liveUrl} class="text-accent hover:underline">
-          [Live]
-        </a>
-      )}
-    </Section>
-  )}
+  {
+    (repoUrl || liveUrl || sandboxUrl) && (
+      <Section class="mt-6">
+        <ProjectLinks
+          repoUrl={repoUrl}
+          liveUrl={liveUrl}
+          sandboxUrl={sandboxUrl}
+        />
+      </Section>
+    )
+  }
 
-  {quote && attribution && (
-    <Section class="mt-10">
-      <QuoteBlock quote={quote} attribution={attribution} avatar={avatar} />
-    </Section>
-  )}
+  {
+    quote && attribution && (
+      <Section class="mt-10">
+        <QuoteBlock quote={quote} attribution={attribution} avatar={avatar} />
+      </Section>
+    )
+  }
 </BaseLayout>
 
 <style>

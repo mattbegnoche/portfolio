@@ -6,7 +6,6 @@ role: Developer
 year: "2025"
 icon: /images/works/tic-tac-toe/icon.avif
 cover: /images/works/tic-tac-toe/cover.avif
-mockup: /images/works/tic-tac-toe/mockup.avif
 featured: false
 ---
 

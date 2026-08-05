@@ -42,7 +42,7 @@ Round 3: rebuilt to match a Webflow export the user preferred (`matt-begnoche-de
 
 ## Content accuracy
 
-- Project data schema (`src/content.config.ts`) matches the Webflow CMS fields (`type`, `role`, `year`, `cover`, `icon`, `mockup`, `quote`, `attribution`, `avatar`) — the export's own CMS CSV was unmodified template demo data, not reused as content, only as a schema reference.
+- Project data schema (`src/content.config.ts`) matches the Webflow CMS fields (`type`, `role`, `year`, `cover`, `icon`, `quote`, `attribution`, `avatar`) — projects carry a single image, `cover`, used for both the work card and the detail-page hero — the export's own CMS CSV was unmodified template demo data, not reused as content, only as a schema reference.
 - Never port Webflow-template bugs/placeholders at face value: fix leftover template branding (e.g. "Jordan Bluren", `hello@bluren.dev`) rather than carrying them over. When real data isn't available yet (social URLs, project screenshots, ticker stats), leave an obvious placeholder (`href="#"` + TODO comment, "No preview yet", `X+`) rather than fabricating something that reads as real.
 
 ## Motion

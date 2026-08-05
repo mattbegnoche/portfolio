@@ -3,6 +3,7 @@ import Eyebrow from "../ui/Eyebrow.astro";
 import type { CollectionEntry } from "astro:content";
 import Card from "../ui/Card.astro";
 import Button from "../ui/Button.astro";
+import ProjectLinks from "./ProjectLinks.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -10,7 +11,8 @@ interface Props {
 }
 
 const { project, class: className } = Astro.props;
-const { title, description, type, year, cover } = project.data;
+const { title, description, type, year, cover, repoUrl, liveUrl, sandboxUrl } =
+  project.data;
 ---
 
 <Card
@@ -27,6 +29,12 @@ const { title, description, type, year, cover } = project.data;
         </div>
         <h3 class="mt-4 text-2xl font-bold">{title}</h3>
         <p class="mt-2 text-sm text-ink/60">{description}</p>
+        <ProjectLinks
+          repoUrl={repoUrl}
+          liveUrl={liveUrl}
+          sandboxUrl={sandboxUrl}
+          class="mt-3"
+        />
       </div>
 
       <Button href={`/works/${project.id}`} variant="ink">Read More</Button>
