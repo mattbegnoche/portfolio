@@ -1,23 +1,22 @@
 ---
-import Eyebrow from "../components/ui/Eyebrow.astro";
-import Button from "../components/ui/Button.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Section from "../components/global/Section.astro";
-import AboutCards from "../components/AboutCards.astro";
-import WorksSlider from "../components/work/WorksSlider.astro";
-import TechStack from "../components/TechStack.astro";
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Button from '../components/ui/Button.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/global/Section.astro';
+import AboutCards from '../components/AboutCards.astro';
+import WorksSlider from '../components/work/WorksSlider.astro';
+import TechStack from '../components/TechStack.astro';
+
 import { getCollection } from "astro:content";
 
 const projects = (await getCollection("projects", ({ data }) => !data.draft))
   .sort((a, b) => Number(b.data.year) - Number(a.data.year))
   .slice(0, 3);
 ---
-
 <BaseLayout title="Home">
   <Section id="hero" class="mt-8">
     <AboutCards />
   </Section>
-
   <Section class="mt-16">
     <div class="flex items-center justify-between">
       <div>
@@ -35,7 +34,6 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
       <Button href="/works" variant="surface">View All</Button>
     </div>
   </Section>
-
   <Section class="mt-16">
     <Eyebrow>Tech Stack</Eyebrow>
     <h2 class="mt-2 text-2xl font-bold">What I Use</h2>

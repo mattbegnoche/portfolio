@@ -7,6 +7,7 @@ year: "2026"
 tags: [Next.js, React, Postgres, Neon, Tailwind CSS, Radix UI, Vercel]
 repoUrl: https://github.com/mattbegnoche/FEM-Note-taking-web-app
 liveUrl: https://fem-note-taking-web-app.vercel.app/notes
+cover: /images/works/fem-notes/fem-notetaking-screenshot.avif
 featured: true
 draft: false
 ---
