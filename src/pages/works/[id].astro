@@ -5,7 +5,6 @@ import Section from "../../components/global/Section.astro";
 import Card from "../../components/ui/Card.astro";
 import QuoteBlock from "../../components/work/QuoteBlock.astro";
 import ProjectLinks from "../../components/work/ProjectLinks.astro";
-import Button from "../../components/ui/Button.astro";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -79,7 +78,7 @@ const { Content } = await render(project);
         <p class="mt-1 font-bold">{year}</p>
       </div>
       {
-        tags && (
+        tags.length > 0 && (
           <div class="sm:col-span-3">
             <Eyebrow>Tags</Eyebrow>
             <p class="mt-1 font-bold">
@@ -124,6 +123,9 @@ const { Content } = await render(project);
 </BaseLayout>
 
 <style>
+  /* Pulls the Tailwind theme in so @apply resolves here. Emits no CSS itself. */
+  @reference "../../styles/global.css";
+
   /* Descendants are rendered by <Content /> and never carry this component's
      scope attribute, so they have to be matched globally. */
   .content-body {
@@ -133,10 +135,28 @@ const { Content } = await render(project);
     color: var(--color-ink);
   }
 
+  .content-body :global(h1) {
+    @apply mt-2 text-3xl font-bold;
+  }
+
+  .content-body :global(h2) {
+    @apply mt-2 text-2xl font-bold;
+  }
+
   .content-body :global(h3) {
-    margin-top: 0.5rem;
-    font-weight: 500;
-    font-size: 1.125rem;
+    @apply mt-2 text-xl font-bold;
+  }
+
+  .content-body :global(h4) {
+    @apply mt-2 text-lg font-bold;
+  }
+
+  .content-body :global(h5) {
+    @apply mt-2 text-base font-bold;
+  }
+
+  .content-body :global(h6) {
+    @apply mt-2 text-sm font-bold;
   }
 
   .content-body :global(ul) {

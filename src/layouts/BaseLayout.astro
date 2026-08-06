@@ -27,6 +27,22 @@ const {
 
 <html lang="en">
   <head>
+    <!-- Google Tag Manager -->
+    <!-- `is:inline` ships the vendor snippet verbatim: Astro neither bundles it
+         (GTM has to run before the rest of the head) nor type-checks it. -->
+    <script is:inline>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-WHXDM43D");
+    </script>
+    <!-- End Google Tag Manager -->
     <script is:inline>
       (function () {
         var stored = localStorage.getItem("theme");
@@ -47,6 +63,15 @@ const {
     <title>{title} · Matthew Begnoche</title>
   </head>
   <body class="flex min-h-screen flex-col font-sans antialiased">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-WHXDM43D"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"></iframe></noscript
+    >
+    <!-- End Google Tag Manager (noscript) -->
     <PillNav />
     <main class="w-full flex-1 pb-8 overflow-clip">
       <slot />

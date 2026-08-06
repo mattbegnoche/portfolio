@@ -22,6 +22,8 @@ const projects = defineCollection({
     // Read-only design/preview link, for projects built in a visual tool
     // rather than a repo (e.g. a Webflow share preview).
     sandboxUrl: z.url().optional(),
+    // Manual display order, ascending — drives both /works and the homepage.
+    order: z.number().int().positive(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),

@@ -10,7 +10,7 @@ import TechStack from '../components/TechStack.astro';
 import { getCollection } from "astro:content";
 
 const projects = (await getCollection("projects", ({ data }) => !data.draft))
-  .sort((a, b) => Number(b.data.year) - Number(a.data.year))
+  .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
 ---
 <BaseLayout title="Home">

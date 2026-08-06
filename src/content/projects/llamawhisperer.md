@@ -7,6 +7,7 @@ year: "2026"
 tags: [Swift, SwiftUI]
 cover: /images/works/llamawhisperer/LlamaWhisperer.webp
 repoUrl: https://github.com/mattbegnoche/LlamaWhisperer
+order: 1
 featured: true
 draft: false
 ---
