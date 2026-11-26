@@ -10,19 +10,28 @@ type Props = HTMLAttributes<"span">;
 const { class: className, ...rest }: Props = Astro.props;
 ---
 
-<span
-  {...rest}
-  class:list={[
-    "inline-flex w-fit items-center gap-2 rounded-pill bg-paper px-4 py-2",
-    className,
-  ]}
->
-  <span class="status-dot block h-2 w-2 rounded-full bg-green"></span>
+<span {...rest} class:list={["status-pill", className]}>
+  <span class="status-dot"></span>
   <Eyebrow as="span"><slot /></Eyebrow>
 </span>
 
 <style>
+  .status-pill {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: var(--space-2);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-paper);
+    padding: var(--space-2) var(--space-4);
+  }
+
   .status-dot {
+    display: block;
+    width: var(--space-2);
+    height: var(--space-2);
+    border-radius: var(--radius-full);
+    background-color: var(--color-green);
     animation: status-blink 3s ease-in-out infinite;
   }
 

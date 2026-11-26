@@ -9,7 +9,20 @@ interface Props {
 const { title, description } = Astro.props;
 ---
 
-<Card rounded="rounded-lg">
-  <p class="font-bold">{title}</p>
-  <p class="mt-1 text-sm text-ink/60">{description}</p>
+<Card rounded="lg">
+  <p class="value__title">{title}</p>
+  <p class="value__description">{description}</p>
 </Card>
+
+<style>
+  .value__title {
+    font-weight: var(--weight-bold);
+  }
+
+  .value__description {
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-lh);
+    color: var(--color-ink-60);
+  }
+</style>

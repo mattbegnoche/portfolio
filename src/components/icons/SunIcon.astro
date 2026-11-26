@@ -1,11 +1,15 @@
 ---
 interface Props {
   class?: string;
+  /** Width and height in px when no class sizes the icon. */
+  size?: number;
 }
-const { class: className = "h-5 w-5" } = Astro.props;
+const { class: className, size = 20 } = Astro.props;
 ---
 
 <svg
+  width={size}
+  height={size}
   class={className}
   viewBox="0 0 24 24"
   fill="none"

@@ -1,10 +1,15 @@
 ---
 import PillNav from "../components/global/PillNav.astro";
 import Footer from "../components/global/Footer.astro";
-import "../styles/global.css";
+import "../styles/tokens.css";
+import "../styles/reset.css";
+import "../styles/base.css";
 
-// Page width is owned by <Section>, not <main>, so an individual section can
-// run its own background edge-to-edge.
+/**
+ * Site shell: global styles (tokens, reset, base), nav and footer. Page width
+ * is owned by <Section>, not <main>, so a section can run its own background
+ * edge-to-edge.
+ */
 
 const faviconHrefs = {
   home: "/favicon-home.svg",
@@ -16,20 +21,20 @@ interface Props {
   title: string;
   description?: string;
   favicon?: keyof typeof faviconHrefs;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = "Matthew Begnoche — software engineer",
   favicon = "home",
+  noindex = false,
 } = Astro.props;
 ---
 
 <html lang="en">
   <head>
     <!-- Google Tag Manager -->
-    <!-- `is:inline` ships the vendor snippet verbatim: Astro neither bundles it
-         (GTM has to run before the rest of the head) nor type-checks it. -->
     <script is:inline>
       (function (w, d, s, l, i) {
         w[l] = w[l] || [];
@@ -60,9 +65,10 @@ const {
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <title>{title} · Matthew Begnoche</title>
   </head>
-  <body class="flex min-h-screen flex-col font-sans antialiased">
+  <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript
       ><iframe
@@ -73,9 +79,18 @@ const {
     >
     <!-- End Google Tag Manager (noscript) -->
     <PillNav />
-    <main class="w-full flex-1 pb-8 overflow-clip">
+    <main class="layout-main">
       <slot />
     </main>
     <Footer />
   </body>
 </html>
+
+<style>
+  .layout-main {
+    width: 100%;
+    flex: 1;
+    padding-bottom: var(--space-8);
+    overflow: clip;
+  }
+</style>

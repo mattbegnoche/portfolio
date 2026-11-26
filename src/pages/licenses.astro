@@ -11,24 +11,79 @@ const credits = [
 ---
 
 <BaseLayout title="Licenses">
-  <Section id="hero" class="py-12 text-center">
-    <h1 class="mt-3 text-3xl font-bold sm:text-4xl">
-      Licenses <span class="text-ink/50">Information</span>
+  <Section id="hero" class="licenses-hero">
+    <h1 class="licenses-title">
+      Licenses <span class="muted">Information</span>
     </h1>
-    <p class="mx-auto mt-3 max-w-lg text-ink/60">
+    <p class="licenses-lede">
       All graphical assets on this site are licensed for personal and commercial use. If you'd like to
       use a specific asset, please check the credits below.
     </p>
   </Section>
 
-  <Section class="mt-8" innerClass="grid grid-cols-1 gap-4 sm:grid-cols-2">
-    {
-      credits.map((credit) => (
-        <Card rounded="rounded-lg">
-          <p class="font-bold">{credit.title}</p>
-          <p class="mt-1 text-sm text-ink/60">{credit.description}</p>
-        </Card>
-      ))
-    }
+  <Section class="licenses-credits">
+    <div class="licenses-grid">
+      {
+        credits.map((credit) => (
+          <Card rounded="lg">
+            <p class="credit__title">{credit.title}</p>
+            <p class="credit__text">{credit.description}</p>
+          </Card>
+        ))
+      }
+    </div>
   </Section>
 </BaseLayout>
+
+<style>
+  .licenses-hero {
+    padding-block: var(--space-12);
+    text-align: center;
+  }
+
+  .licenses-title {
+    margin-top: var(--space-3);
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .licenses-lede {
+    max-width: 32rem;
+    margin-inline: auto;
+    margin-top: var(--space-3);
+    color: var(--color-ink-60);
+  }
+
+  .licenses-credits {
+    margin-top: var(--space-8);
+  }
+
+  .licenses-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .credit__title {
+    font-weight: var(--weight-bold);
+  }
+
+  .credit__text {
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-lh);
+    color: var(--color-ink-60);
+  }
+
+  @media (min-width: 40rem) {
+    .licenses-title {
+      font-size: var(--text-4xl);
+      line-height: var(--text-4xl-lh);
+    }
+
+    .licenses-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

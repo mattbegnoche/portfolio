@@ -3,22 +3,14 @@ import type { HTMLAttributes } from "astro/types";
 
 /**
  * Pill call-to-action. Renders an <a> when given an href, otherwise a <button>.
+ * Full width below `sm` (40rem), content width above it.
  */
-const variantClass = {
-  accent: "bg-accent text-white hover:bg-accent-dark",
-  surface: "bg-surface hover:bg-black/5 dark:hover:bg-white/10",
-  ink: "bg-ink text-paper hover:opacity-90",
-} as const;
-
-const sizeClass = {
-  sm: "px-4 py-2",
-  md: "px-5 py-3",
-  lg: "px-6 py-3",
-} as const;
+type Variant = "accent" | "surface" | "ink";
+type Size = "sm" | "md" | "lg";
 
 type Props = Omit<HTMLAttributes<"a">, "type"> & {
-  variant?: keyof typeof variantClass;
-  size?: keyof typeof sizeClass;
+  variant?: Variant;
+  size?: Size;
 };
 
 const {
@@ -37,16 +29,71 @@ const tagProps = isLink ? { href } : { type: "button" as const };
 <Tag
   {...tagProps}
   {...rest}
-  class:list={[
-    // Full width below `sm`, content width above it. `w-fit` rather than
-    // `w-auto` so the button doesn't stretch inside a flex column, where
-    // `align-items: stretch` is the default.
-    "inline-flex w-full justify-center sm:w-fit",
-    "items-center gap-1.5 rounded-pill text-sm font-bold transition duration-200",
-    variantClass[variant],
-    sizeClass[size],
-    className,
-  ]}
+  class:list={["button", `button--${variant}`, `button--${size}`, className]}
 >
   <slot />
 </Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1-5);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-lh);
+    font-weight: var(--weight-bold);
+    transition:
+      background-color var(--duration-base),
+      color var(--duration-base),
+      opacity var(--duration-base);
+  }
+
+  /* `fit-content` rather than `auto` so the button doesn't stretch inside a
+     flex column, where `align-items: stretch` is the default. */
+  @media (min-width: 40rem) {
+    .button {
+      width: fit-content;
+    }
+  }
+
+  .button--accent {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  .button--accent:hover {
+    background-color: var(--color-accent-dark);
+  }
+
+  .button--surface {
+    background-color: var(--color-surface);
+  }
+
+  .button--surface:hover {
+    background-color: var(--color-overlay);
+  }
+
+  .button--ink {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .button--ink:hover {
+    opacity: 0.9;
+  }
+
+  .button--sm {
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .button--md {
+    padding: var(--space-3) var(--space-5);
+  }
+
+  .button--lg {
+    padding: var(--space-3) var(--space-6);
+  }
+</style>

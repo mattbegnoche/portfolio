@@ -1,11 +1,13 @@
 ---
 interface Props {
   class?: string;
+  /** Width and height in px when no class sizes the icon. */
+  size?: number;
 }
-const { class: className = "h-5 w-5" } = Astro.props;
+const { class: className, size = 20 } = Astro.props;
 ---
 
-<svg class={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path
     d="M15.0898 20.6699C15.2798 20.6699 15.4698 20.5999 15.6198 20.4499C15.9098 20.1599 15.9098 19.6799 15.6198 19.3899L9.0998 12.8699C8.6198 12.3899 8.6198 11.6099 9.0998 11.1299L15.6198 4.60989C15.9098 4.31989 15.9098 3.83989 15.6198 3.54989C15.3298 3.25989 14.8498 3.25989 14.5598 3.54989L8.0398 10.0699C7.5298 10.5799 7.2398 11.2699 7.2398 11.9999C7.2398 12.7299 7.5198 13.4199 8.0398 13.9299L14.5598 20.4499C14.7098 20.5899 14.8998 20.6699 15.0898 20.6699Z"
     fill="currentColor"></path>

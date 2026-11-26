@@ -1,0 +1,77 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/**
+ * Typography for rendered markdown (`<Content />`). Wrap the content in this
+ * and every heading, list and link inside picks up the site's prose styles.
+ */
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest }: Props = Astro.props;
+---
+
+<div {...rest} class:list={["prose", className]}>
+  <slot />
+</div>
+
+<style>
+  /* Descendants come from markdown and never carry this component's scope
+     attribute, so they're matched globally under the scoped wrapper. */
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    color: var(--color-ink);
+  }
+
+  .prose :global(:is(h1, h2, h3, h4, h5, h6)) {
+    margin-top: var(--space-2);
+    font-weight: var(--weight-bold);
+  }
+
+  .prose :global(h1) {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl-lh);
+  }
+
+  .prose :global(h2) {
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl-lh);
+  }
+
+  .prose :global(h3) {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl-lh);
+  }
+
+  .prose :global(h4) {
+    font-size: var(--text-lg);
+    line-height: var(--text-lg-lh);
+  }
+
+  .prose :global(h5) {
+    font-size: var(--text-base);
+    line-height: var(--text-base-lh);
+  }
+
+  .prose :global(h6) {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-lh);
+  }
+
+  .prose :global(ul) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1-5);
+    padding-left: var(--space-5);
+    list-style: disc;
+  }
+
+  .prose :global(a) {
+    color: var(--color-accent);
+  }
+
+  .prose :global(a:hover) {
+    text-decoration: underline;
+  }
+</style>

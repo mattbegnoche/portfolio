@@ -1,11 +1,13 @@
 ---
 interface Props {
   class?: string;
+  /** Width and height in px when no class sizes the icon. */
+  size?: number;
 }
-const { class: className = "h-5 w-5" } = Astro.props;
+const { class: className, size = 20 } = Astro.props;
 ---
 
-<svg class={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path
     fill-rule="evenodd"
     clip-rule="evenodd"

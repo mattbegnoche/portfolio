@@ -5,14 +5,43 @@ import Button from "../components/ui/Button.astro";
 ---
 
 <BaseLayout title="Not Found">
-  <Section
-    id="hero"
-    class="py-24 text-center"
-    innerClass="flex flex-col items-center gap-4"
-  >
-    <h1 class="text-3xl font-bold sm:text-4xl">
-      Not found. <span class="text-ink/50">But you're on the right path</span>
-    </h1>
-    <Button href="/" class="mt-4">Keep Exploring</Button>
+  <Section id="hero" class="not-found">
+    <div class="not-found__body">
+      <h1 class="not-found__title">
+        Not found. <span class="muted">But you're on the right path</span>
+      </h1>
+      <Button href="/" class="not-found__cta">Keep Exploring</Button>
+    </div>
   </Section>
 </BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: var(--space-24);
+    text-align: center;
+  }
+
+  .not-found__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .not-found__title {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .not-found__cta {
+    margin-top: var(--space-4);
+  }
+
+  @media (min-width: 40rem) {
+    .not-found__title {
+      font-size: var(--text-4xl);
+      line-height: var(--text-4xl-lh);
+    }
+  }
+</style>

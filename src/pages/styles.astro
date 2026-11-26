@@ -1,0 +1,431 @@
+---
+/**
+ * Component gallery: every component in src/components with real content,
+ * plus the design tokens. Not indexed; use it to check changes in both themes.
+ */
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/global/Section.astro";
+import Eyebrow from "../components/ui/Eyebrow.astro";
+import Button from "../components/ui/Button.astro";
+import Card from "../components/ui/Card.astro";
+import StatusPill from "../components/ui/StatusPill.astro";
+import AboutCards from "../components/AboutCards.astro";
+import TechStack from "../components/TechStack.astro";
+import SkillBlock from "../components/SkillBlock.astro";
+import ExperienceBlock from "../components/ExperienceBlock.astro";
+import ValueBlock from "../components/ValueBlock.astro";
+import Prose from "../components/Prose.astro";
+import WorksSlider from "../components/work/WorksSlider.astro";
+import WorkCard from "../components/work/WorkCard.astro";
+import QuoteBlock from "../components/work/QuoteBlock.astro";
+import ProjectLinks from "../components/work/ProjectLinks.astro";
+
+const SLIDER_PROJECT_COUNT = 3;
+
+const byOrder = <T extends { data: { order: number } }>(a: T, b: T) =>
+  a.data.order - b.data.order;
+
+const [projects, skills, experience, values] = await Promise.all([
+  getCollection("projects", ({ data }) => !data.draft).then((e) => e.sort(byOrder)),
+  getCollection("skills").then((e) => e.sort(byOrder)),
+  getCollection("experience").then((e) => e.sort(byOrder)),
+  getCollection("values").then((e) => e.sort(byOrder)),
+]);
+
+const [firstProject] = projects;
+if (!firstProject) {
+  throw new Error("/styles needs at least one published project to render.");
+}
+
+// Some projects have no write-up yet; sample the first one that does.
+const proseProject =
+  projects.find((project) => project.body?.trim()) ?? firstProject;
+const { Content: SampleContent } = await render(proseProject);
+
+// A cover-less copy of a real project, to show the "No preview yet" state.
+const projectWithoutCover = {
+  ...firstProject,
+  data: { ...firstProject.data, cover: undefined },
+};
+
+const colors = [
+  { name: "paper", token: "--color-paper" },
+  { name: "surface", token: "--color-surface" },
+  { name: "ink", token: "--color-ink" },
+  { name: "ink-70", token: "--color-ink-70" },
+  { name: "ink-50", token: "--color-ink-50" },
+  { name: "ink-10", token: "--color-ink-10" },
+  { name: "accent", token: "--color-accent" },
+  { name: "accent-dark", token: "--color-accent-dark" },
+  { name: "green", token: "--color-green" },
+  { name: "overlay", token: "--color-overlay" },
+  { name: "hairline", token: "--color-hairline" },
+];
+
+const radii = ["xxxs", "xxs", "xs", "sm", "m", "lg", "xl", "xxl", "pill"];
+
+const typeScale = ["4xl", "3xl", "2xl", "xl", "lg", "base", "sm", "xs"];
+
+const buttonVariants = ["accent", "surface", "ink"] as const;
+const buttonSizes = ["sm", "md", "lg"] as const;
+const cardRadii = ["xs", "sm", "m", "lg", "xl", "xxl"] as const;
+---
+
+<BaseLayout title="Styles" description="Component kit and design tokens" noindex>
+  <Section id="hero" class="gallery-hero">
+    <Eyebrow>Design System</Eyebrow>
+    <h1 class="gallery-title">
+      Styles <span class="muted">— the component kit</span>
+    </h1>
+    <p class="gallery-lede">
+      Every component from <code>src/components</code>, rendered with real
+      content. Toggle the theme in the nav to check dark mode.
+    </p>
+  </Section>
+
+  <!-- Tokens -->
+  <Section class="gallery-section">
+    <Eyebrow>Tokens</Eyebrow>
+    <h2 class="gallery-heading">Color</h2>
+    <div class="swatches">
+      {
+        colors.map(({ name, token }) => (
+          <div class="swatch">
+            <div class="swatch__chip" style={`background: var(${token})`} />
+            <p class="swatch__name">{name}</p>
+            <p class="swatch__token">{token}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class="gallery-heading gallery-heading--spaced">Radius</h2>
+    <div class="radii">
+      {
+        radii.map((radius) => (
+          <div class="radius">
+            <div
+              class="radius__sample"
+              style={`border-radius: var(--radius-${radius})`}
+            />
+            <p class="swatch__token">--radius-{radius}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class="gallery-heading gallery-heading--spaced">Type</h2>
+    <Card class="type-specimen">
+      {
+        typeScale.map((size) => (
+          <div class="type-row">
+            <span class="swatch__token">--text-{size}</span>
+            <span
+              class="type-row__sample"
+              style={`font-size: var(--text-${size}); line-height: var(--text-${size}-lh)`}
+            >
+              Full-stack JavaScript developer
+            </span>
+          </div>
+        ))
+      }
+      <div class="type-row">
+        <span class="swatch__token">--font-mono</span>
+        <span class="type-row__sample type-row__sample--mono">
+          DM Mono — metadata &amp; labels
+        </span>
+      </div>
+    </Card>
+  </Section>
+
+  <!-- UI primitives -->
+  <Section class="gallery-section">
+    <Eyebrow>ui/Button</Eyebrow>
+    <h2 class="gallery-heading">Buttons</h2>
+    <div class="button-grid">
+      {
+        buttonVariants.map((variant) => (
+          <div class="button-row">
+            <span class="swatch__token">{variant}</span>
+            {buttonSizes.map((size) => (
+              <Button href="#" variant={variant} size={size}>
+                {size.toUpperCase()} link
+              </Button>
+            ))}
+            <Button variant={variant}>Button element</Button>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section class="gallery-section">
+    <Eyebrow>ui/Card · ui/Eyebrow · ui/StatusPill</Eyebrow>
+    <h2 class="gallery-heading">Cards &amp; labels</h2>
+    <div class="card-grid">
+      {
+        cardRadii.map((radius) => (
+          <Card rounded={radius}>
+            <Eyebrow>rounded="{radius}"</Eyebrow>
+            <p class="card-sample__text">Surface panel</p>
+          </Card>
+        ))
+      }
+    </div>
+    <div class="label-row">
+      <Eyebrow>Eyebrow label</Eyebrow>
+      <StatusPill title="Available">Available for work</StatusPill>
+    </div>
+  </Section>
+
+  <!-- Content blocks -->
+  <Section class="gallery-section">
+    <Eyebrow>AboutCards · ContributionGraph</Eyebrow>
+    <h2 class="gallery-heading">About bento</h2>
+    <div class="gallery-body">
+      <AboutCards />
+    </div>
+  </Section>
+
+  <Section class="gallery-section">
+    <Eyebrow>TechStack</Eyebrow>
+    <h2 class="gallery-heading">What I Use</h2>
+    <div class="gallery-body">
+      <TechStack />
+    </div>
+  </Section>
+
+  <Section class="gallery-section">
+    <Eyebrow>SkillBlock</Eyebrow>
+    <h2 class="gallery-heading">Skills</h2>
+    <div class="two-up">
+      {skills.map(({ data }) => <SkillBlock {...data} />)}
+    </div>
+  </Section>
+
+  <Section class="gallery-section">
+    <Eyebrow>ExperienceBlock</Eyebrow>
+    <h2 class="gallery-heading">Work history</h2>
+    <div class="stack">
+      {experience.map(({ data }) => <ExperienceBlock {...data} />)}
+    </div>
+  </Section>
+
+  <Section class="gallery-section">
+    <Eyebrow>ValueBlock</Eyebrow>
+    <h2 class="gallery-heading">Principles</h2>
+    <div class="two-up">
+      {values.map(({ data }) => <ValueBlock {...data} />)}
+    </div>
+  </Section>
+
+  <!-- Work -->
+  <Section class="gallery-section">
+    <Eyebrow>work/WorksSlider · work/WorkCard</Eyebrow>
+    <h2 class="gallery-heading">Latest projects</h2>
+    <div class="gallery-body">
+      <WorksSlider projects={projects.slice(0, SLIDER_PROJECT_COUNT)} />
+    </div>
+  </Section>
+
+  <Section class="gallery-section">
+    <Eyebrow>work/WorkCard — no cover</Eyebrow>
+    <h2 class="gallery-heading">Fallback state</h2>
+    <div class="gallery-body">
+      <WorkCard project={projectWithoutCover} />
+    </div>
+  </Section>
+
+  <Section class="gallery-section">
+    <Eyebrow>work/QuoteBlock · work/ProjectLinks</Eyebrow>
+    <h2 class="gallery-heading">Project detail pieces</h2>
+    <div class="stack">
+      <QuoteBlock
+        quote="Placeholder feedback quote — shown here for styling only."
+        attribution="Client Name, Company (placeholder)"
+      />
+      <ProjectLinks
+        repoUrl="https://github.com/mattbegnoche"
+        liveUrl="https://example.com"
+        sandboxUrl="https://example.com"
+      />
+    </div>
+  </Section>
+
+  <Section class="gallery-section">
+    <Eyebrow>Prose — rendered from {proseProject.data.title}</Eyebrow>
+    <h2 class="gallery-heading">Markdown content</h2>
+    <Card class="gallery-body">
+      <Prose>
+        <SampleContent />
+      </Prose>
+    </Card>
+    <Card class="gallery-body">
+      <Prose>
+        <h1>Heading 1</h1>
+        <h2>Heading 2</h2>
+        <h3>Heading 3</h3>
+        <h4>Heading 4</h4>
+        <h5>Heading 5</h5>
+        <h6>Heading 6</h6>
+        <p>Body paragraph with <a href="#">an inline link</a>.</p>
+        <ul>
+          <li>List item one</li>
+          <li>List item two</li>
+        </ul>
+      </Prose>
+    </Card>
+  </Section>
+</BaseLayout>
+
+<style>
+  .gallery-hero {
+    padding-block: var(--space-12);
+  }
+
+  .gallery-title {
+    margin-top: var(--space-2);
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .gallery-lede {
+    max-width: 40rem;
+    margin-top: var(--space-3);
+    color: var(--color-ink-60);
+  }
+
+  .gallery-section {
+    margin-top: var(--space-16);
+  }
+
+  .gallery-heading {
+    margin-top: var(--space-2);
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .gallery-heading--spaced {
+    margin-top: var(--space-10);
+  }
+
+  .gallery-body {
+    margin-top: var(--space-6);
+  }
+
+  .two-up,
+  .stack,
+  .swatches,
+  .radii,
+  .card-grid,
+  .button-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .two-up {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .swatches,
+  .radii {
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  }
+
+  .swatch__chip {
+    height: var(--space-16);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+  }
+
+  .swatch__name {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .swatch__token {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs-lh);
+    color: var(--color-ink-50);
+  }
+
+  .radius__sample {
+    height: var(--space-16);
+    margin-bottom: var(--space-2);
+    border: 1px solid var(--color-accent);
+    background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  }
+
+  .type-specimen {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+
+  .type-row__sample {
+    font-weight: var(--weight-bold);
+  }
+
+  .type-row__sample--mono {
+    font-family: var(--font-mono);
+    font-weight: normal;
+    font-size: var(--text-sm);
+  }
+
+  .button-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .card-sample__text {
+    margin-top: var(--space-2);
+    font-weight: var(--weight-bold);
+  }
+
+  .label-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+    padding: var(--space-6);
+    border: 1px dashed var(--color-hairline);
+    border-radius: var(--radius-lg);
+  }
+
+  @media (min-width: 40rem) {
+    .two-up {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .button-row {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .button-row .swatch__token {
+      width: 4rem;
+    }
+  }
+</style>

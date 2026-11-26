@@ -1,29 +1,38 @@
 ---
+import type { HTMLAttributes } from "astro/types";
+
 /**
  * Page section with a full-bleed outer element and a width-capped inner
  * container. The outer element spans the viewport so a section can carry its
  * own background edge-to-edge; only the content is constrained.
  *
- * - `class`      → outer: background, vertical padding/margin, text alignment
- * - `innerClass` → container: content layout (grid, flex, gap)
+ * `class` styles the outer element (background, vertical spacing, alignment).
+ * For content layout (grid, flex), wrap the slot in your own element — the
+ * inner container belongs to this component's scope, so a parent's scoped
+ * class couldn't reach it anyway.
  */
-interface Props {
+type Props = HTMLAttributes<"section"> & {
   as?: "section" | "div" | "header" | "footer";
-  id?: string;
-  class?: string;
-  innerClass?: string;
-}
+};
 
-const {
-  as: Tag = "section",
-  id,
-  class: className,
-  innerClass,
-}: Props = Astro.props;
+const { as: Tag = "section", class: className, ...rest }: Props = Astro.props;
 ---
 
-<Tag id={id} class:list={["w-full", className]}>
-  <div class:list={["mx-auto w-full max-w-4xl px-6", innerClass]}>
+<Tag {...rest} class:list={["section", className]}>
+  <div class="section__inner">
     <slot />
   </div>
 </Tag>
+
+<style>
+  .section {
+    width: 100%;
+  }
+
+  .section__inner {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-gutter);
+  }
+</style>

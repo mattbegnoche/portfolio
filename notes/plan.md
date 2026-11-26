@@ -1,5 +1,7 @@
 # Software Engineering Portfolio — Astro + Tailwind + Cloudflare
 
+> **Historical (July 2026).** The original build plan. The site has since moved off Tailwind to plain scoped CSS with design tokens in `src/styles/`; see `.claude/skills/design-direction/SKILL.md` for the current conventions.
+
 ## Context
 
 The repo is currently the bare `create-astro minimal` starter (Astro 7.1.3, one placeholder `index.astro`, no styling, no content model, no deployment target configured). The goal is to build a real portfolio site showcasing software engineering projects, with:

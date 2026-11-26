@@ -22,30 +22,65 @@ const [skills, experience, values] = await Promise.all([
   description="I'm Matt — a developer blending code, clarity, and creativity to craft scalable solutions."
   favicon="about"
 >
-  <Section class="mt-12">
+  <Section class="about-intro">
     <Eyebrow>Introduction</Eyebrow>
-    <h1 class="mt-2 max-w-2xl text-3xl font-bold">
+    <h1 class="about-title">
       I'm a Full-stack JavaScript developer crafting fast, accessible, and
-      user-first experiences <span class="text-ink/50">
+      user-first experiences <span class="muted">
         – blending code with thoughtful design.</span
       >
     </h1>
-    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div class="about-grid">
       {skills.map(({ data }) => <SkillBlock {...data} />)}
     </div>
   </Section>
 
-  <Section class="mt-16">
+  <Section class="about-section">
     <Eyebrow>Work History</Eyebrow>
-    <div class="mt-6 flex flex-col gap-4">
+    <div class="about-stack">
       {experience.map(({ data }) => <ExperienceBlock {...data} />)}
     </div>
   </Section>
 
-  <Section class="mt-16">
+  <Section class="about-section">
     <Eyebrow>My Principles</Eyebrow>
-    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div class="about-grid">
       {values.map(({ data }) => <ValueBlock {...data} />)}
     </div>
   </Section>
 </BaseLayout>
+
+<style>
+  .about-intro {
+    margin-top: var(--space-12);
+  }
+
+  .about-section {
+    margin-top: var(--space-16);
+  }
+
+  .about-title {
+    max-width: 42rem;
+    margin-top: var(--space-2);
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .about-grid,
+  .about-stack {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 40rem) {
+    .about-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

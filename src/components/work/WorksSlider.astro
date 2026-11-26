@@ -9,9 +9,6 @@ interface Props {
 }
 
 const { projects } = Astro.props;
-
-const arrowClass =
-  "grid size-10 place-items-center rounded-full border border-hairline bg-surface text-ink transition duration-200 hover:bg-black/5 dark:hover:bg-white/10 disabled:pointer-events-none disabled:opacity-30";
 ---
 
 <div class="works-slider-root">
@@ -19,7 +16,7 @@ const arrowClass =
     <div class="swiper-wrapper">
       {
         projects.map((project) => (
-          <div class="swiper-slide h-full rounded-xxl shadow-lg shadow-black/5">
+          <div class="swiper-slide works-slider__slide">
             <WorkCard project={project} />
           </div>
         ))
@@ -28,38 +25,93 @@ const arrowClass =
   </div>
 
   <!-- Only shown from `sm` up, where Swiper is actually initialized. -->
-  <div class="mt-6 hidden items-center justify-center gap-4 sm:flex">
+  <div class="works-slider__controls">
     <button
       type="button"
-      class:list={["slider-prev", arrowClass]}
+      class="slider-prev works-slider__arrow"
       aria-label="Previous project"
     >
-      <ArrowLeftIcon />
+      <ArrowLeftIcon class="works-slider__arrow-icon" />
     </button>
-    <div class="slider-bullets flex items-center justify-center gap-2"></div>
+    <div class="slider-bullets"></div>
     <button
       type="button"
-      class:list={["slider-next", arrowClass]}
+      class="slider-next works-slider__arrow"
       aria-label="Next project"
     >
-      <ArrowRightIcon />
+      <ArrowRightIcon class="works-slider__arrow-icon" />
     </button>
   </div>
 </div>
 
 <style>
+  .works-slider__slide {
+    height: 100%;
+    border-radius: var(--radius-xxl);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .works-slider__controls {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .works-slider__arrow {
+    display: grid;
+    width: var(--space-10);
+    height: var(--space-10);
+    place-items: center;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    transition:
+      background-color var(--duration-base),
+      opacity var(--duration-base);
+  }
+
+  .works-slider__arrow:hover {
+    background-color: var(--color-overlay);
+  }
+
+  .works-slider__arrow:disabled {
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  .works-slider__arrow :global(.works-slider__arrow-icon) {
+    width: var(--space-5);
+    height: var(--space-5);
+  }
+
+  .slider-bullets {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 40rem) {
+    .works-slider__controls {
+      display: flex;
+    }
+  }
+
   /* Below `sm` Swiper is never initialized, so the cards fall back to a plain
      vertical stack. Swiper's own base CSS still applies to these class names
      even while it's torn down, so it has to be overridden here — the shadows
      also need the container to stop clipping. */
-  @media (max-width: 639.98px) {
+  @media (width < 40rem) {
     .works-slider {
       overflow: visible;
     }
 
     .works-slider .swiper-wrapper {
       flex-direction: column;
-      gap: 1.5rem;
+      gap: var(--space-6);
       height: auto;
       /* Wins over any transform Swiper leaves inline mid-teardown. */
       transform: none !important;
@@ -75,16 +127,16 @@ const arrowClass =
      Swiper's own pagination stylesheet is deliberately not imported: it
      absolutely positions the container, and here it's part of a static row. */
   .slider-bullets :global(.swiper-pagination-bullet) {
-    height: 8px;
     width: 8px;
+    height: 8px;
     border-radius: var(--radius-pill);
     background-color: var(--color-ink);
     opacity: 0.2;
     cursor: pointer;
     transition:
-      width 200ms,
-      opacity 200ms,
-      background-color 200ms;
+      width var(--duration-base),
+      opacity var(--duration-base),
+      background-color var(--duration-base);
   }
 
   .slider-bullets :global(.swiper-pagination-bullet-active) {
@@ -108,7 +160,7 @@ const arrowClass =
   import "swiper/css/effect-cards";
 
   // Matches the `sm` breakpoint the stacked layout is keyed off of.
-  const SLIDER_MEDIA = "(min-width: 640px)";
+  const SLIDER_MEDIA = "(min-width: 40rem)";
 
   // How much of the slider has to be on screen before it takes over the arrow
   // keys.

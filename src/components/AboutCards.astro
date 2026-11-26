@@ -6,77 +6,203 @@ import ContributionGraph from "./ContributionGraph.astro";
 import LocationIcon from "./icons/LocationIcon.astro";
 import LocationTickIcon from "./icons/LocationTickIcon.astro";
 
-const pinCount = 7;
-const activePinIndex = 3;
+const PIN_COUNT = 7;
+const ACTIVE_PIN_INDEX = 3;
+const pins = Array.from({ length: PIN_COUNT }, (_, i) => i === ACTIVE_PIN_INDEX);
 ---
 
-<div class="grid grid-cols-1 gap-4 sm:grid-cols-6">
-  <Card
-    class="flex flex-col justify-between gap-6 sm:col-span-3 sm:row-span-2"
-  >
+<div class="about-cards">
+  <Card class="about-cards__card about-cards__intro">
     <Eyebrow>Matt Begnoche</Eyebrow>
-    <h1 class="text-3xl font-bold">
-      Full-stack JavaScript developer <span class="text-ink/50"
+    <h1 class="about-cards__title">
+      Full-stack JavaScript developer <span class="muted"
         >that pilots AI to build real-world applications</span
       >
     </h1>
     <StatusPill title="Available">Available for work</StatusPill>
   </Card>
 
-  <Card class="flex flex-col justify-between gap-4 sm:col-span-3">
+  <Card class="about-cards__card about-cards__half about-cards__location">
     <Eyebrow>Based In</Eyebrow>
-    <p class="text-2xl font-bold">Norwalk, Iowa</p>
-    <div class="flex items-center justify-center gap-2">
+    <p class="about-cards__fact">Norwalk, Iowa</p>
+    <div class="about-cards__pins">
       {
-        Array.from({ length: pinCount }, (_, i) =>
-          i === activePinIndex ? (
-            <LocationTickIcon class=" text-accent" />
+        pins.map((isActive) =>
+          isActive ? (
+            <LocationTickIcon class="about-cards__pin about-cards__pin--active" />
           ) : (
-            <LocationIcon class=" text-ink/10" />
+            <LocationIcon class="about-cards__pin" />
           ),
         )
       }
     </div>
   </Card>
 
-  <Card
-    padding="p-6 pr-0 pb-0"
-    class="flex flex-col gap-4 sm:col-span-3 overflow-clip"
-  >
+  <Card class="about-cards__card about-cards__half about-cards__coding">
     <Eyebrow>Coding Since</Eyebrow>
-    <p class="text-2xl font-bold">January 2022</p>
-    <div
-      class="relative overflow-hidden rounded-xs border border-hairline bg-paper p-4 -mb-2 w-[110%] h-[110%]"
-    >
-      <div class="flex gap-1.5">
-        <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
-        <span class="h-2.5 w-2.5 rounded-full bg-yellow-400"></span>
-        <span class="h-2.5 w-2.5 rounded-full bg-green"></span>
+    <p class="about-cards__fact">January 2022</p>
+    <div class="code-window">
+      <div class="code-window__dots" aria-hidden="true">
+        <span class="code-window__dot code-window__dot--red"></span>
+        <span class="code-window__dot code-window__dot--yellow"></span>
+        <span class="code-window__dot code-window__dot--green"></span>
       </div>
-      <pre
-        class="mt-3 font-mono text-xs text-ink/60"><code>&lt;!DOCTYPE html&gt;
+      <pre class="code-window__code"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
   &lt;head&gt;...&lt;/head&gt;
 &lt;/html&gt;</code></pre>
-      <div
-        class="pointer-events-none absolute top-0 right-0 h-full w-16 bg-linear-to-l from-paper to-transparent"
-        aria-hidden="true"
-      >
-      </div>
+      <div class="code-window__fade" aria-hidden="true"></div>
     </div>
   </Card>
 
-  <Card
-    class="flex flex-col justify-between gap-6 sm:col-span-2 overflow-clip"
-  >
+  <Card class="about-cards__card about-cards__activity">
     <Eyebrow>GitHub Activity</Eyebrow>
-    <div class="w-[600%] self-end"><ContributionGraph /></div>
+    <div class="about-cards__graph"><ContributionGraph /></div>
   </Card>
 
-  <Card class="flex flex-col justify-between gap-6 sm:col-span-4">
+  <Card class="about-cards__card about-cards__learning">
     <Eyebrow>Always Learning</Eyebrow>
-    <p class="text-3xl font-bold">
-      <span class="text-ink/50">Exploring</span> Cloudflare Workers &amp; TypeScript
+    <p class="about-cards__title">
+      <span class="muted">Exploring</span> Cloudflare Workers &amp; TypeScript
     </p>
   </Card>
 </div>
+
+<style>
+  .about-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .about-cards__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .about-cards__title {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .about-cards__fact {
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  /* Location */
+  .about-cards__location {
+    gap: var(--space-4);
+  }
+
+  .about-cards__pins {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  /* The pins share the row equally and scale with the card. */
+  .about-cards__pins :global(.about-cards__pin) {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    color: var(--color-ink-10);
+  }
+
+  .about-cards__pins :global(.about-cards__pin--active) {
+    color: var(--color-accent);
+  }
+
+  /* Coding since: the code window bleeds off the card's right and bottom
+     edges, so the card drops its padding on those sides. */
+  .about-cards__coding {
+    --card-padding: var(--space-6) 0 0 var(--space-6);
+    justify-content: flex-start;
+    gap: var(--space-4);
+    overflow: clip;
+  }
+
+  .code-window {
+    position: relative;
+    width: 110%;
+    height: 110%;
+    margin-bottom: calc(var(--space-2) * -1);
+    overflow: hidden;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-paper);
+    padding: var(--space-4);
+  }
+
+  .code-window__dots {
+    display: flex;
+    gap: var(--space-1-5);
+  }
+
+  .code-window__dot {
+    width: var(--space-2-5);
+    height: var(--space-2-5);
+    border-radius: var(--radius-full);
+  }
+
+  .code-window__dot--red { background-color: var(--color-red); }
+  .code-window__dot--yellow { background-color: var(--color-yellow); }
+  .code-window__dot--green { background-color: var(--color-green); }
+
+  .code-window__code {
+    margin-top: var(--space-3);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs-lh);
+    color: var(--color-ink-60);
+  }
+
+  .code-window__fade {
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--space-16);
+    height: 100%;
+    background-image: linear-gradient(to left, var(--color-paper), transparent);
+  }
+
+  /* GitHub activity: the graph is drawn far wider than the card and pinned to
+     the right edge, so only the most recent weeks show. */
+  .about-cards__activity {
+    overflow: clip;
+  }
+
+  .about-cards__graph {
+    width: 600%;
+    align-self: flex-end;
+  }
+
+  @media (min-width: 40rem) {
+    .about-cards {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .about-cards__intro {
+      grid-column: span 3;
+      grid-row: span 2;
+    }
+
+    .about-cards__half {
+      grid-column: span 3;
+    }
+
+    .about-cards__activity {
+      grid-column: span 2;
+    }
+
+    .about-cards__learning {
+      grid-column: span 4;
+    }
+  }
+</style>

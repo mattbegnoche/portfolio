@@ -1,16 +1,17 @@
 ---
+import type { HTMLAttributes } from "astro/types";
+
 /**
  * External links for a project. Renders nothing when none are set, so callers
  * don't have to guard.
  */
-interface Props {
+type Props = HTMLAttributes<"div"> & {
   repoUrl?: string;
   liveUrl?: string;
   sandboxUrl?: string;
-  class?: string;
-}
+};
 
-const { repoUrl, liveUrl, sandboxUrl, class: className } = Astro.props;
+const { repoUrl, liveUrl, sandboxUrl, class: className, ...rest } = Astro.props;
 
 const links = [
   { label: "[Repo]", href: repoUrl },
@@ -21,13 +22,13 @@ const links = [
 
 {
   links.length > 0 && (
-    <div class:list={["flex gap-3 font-mono text-sm", className]}>
+    <div {...rest} class:list={["project-links", className]}>
       {links.map(({ label, href }) => (
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-accent hover:underline"
+          class="project-links__link"
         >
           {label}
         </a>
@@ -35,3 +36,21 @@ const links = [
     </div>
   )
 }
+
+<style>
+  .project-links {
+    display: flex;
+    gap: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-lh);
+  }
+
+  .project-links__link {
+    color: var(--color-accent);
+  }
+
+  .project-links__link:hover {
+    text-decoration: underline;
+  }
+</style>

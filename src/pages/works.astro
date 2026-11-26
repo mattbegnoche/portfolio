@@ -16,15 +16,15 @@ const projects = (
   description="A curated set of projects I love."
   favicon="works"
 >
-  <Section id="hero" class="py-12">
-    <div class="flex items-center justify-between">
+  <Section id="hero" class="works-hero">
+    <div class="works-hero__row">
       <div>
         <Eyebrow>Projects</Eyebrow>
-        <h1 class="mt-2 text-3xl font-bold">
-          Curated set <span class="text-ink/50">of projects I love</span>
+        <h1 class="works-title">
+          Curated set <span class="muted">of projects I love</span>
         </h1>
       </div>
-      <div class="hidden sm:block">
+      <div class="works-cta">
         <Button
           variant="ink"
           href="mailto:mattbegnochedev@gmail.com?subject=Hello!"
@@ -40,3 +40,32 @@ const projects = (
     <WorksSlider projects={projects} />
   </Section>
 </BaseLayout>
+
+<style>
+  .works-hero {
+    padding-block: var(--space-12);
+  }
+
+  .works-hero__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .works-title {
+    margin-top: var(--space-2);
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .works-cta {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .works-cta {
+      display: block;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@ import Section from "../../components/global/Section.astro";
 import Card from "../../components/ui/Card.astro";
 import QuoteBlock from "../../components/work/QuoteBlock.astro";
 import ProjectLinks from "../../components/work/ProjectLinks.astro";
+import Prose from "../../components/Prose.astro";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -36,52 +37,48 @@ const { Content } = await render(project);
 ---
 
 <BaseLayout title={title} description={description} favicon="works">
-  <Section id="hero" class="py-12 text-center">
-    <div class="flex flex-col items-center">
+  <Section id="hero" class="project-hero">
+    <div class="project-hero__body">
       {
         icon && (
-          <img src={icon} alt="" class="h-24 w-24 rounded-xs object-contain " />
+          <img src={icon} alt="" class="project-hero__icon" />
         )
       }
-      <h1 class="text-3xl font-bold mt-3">{title}</h1>
-      <p class="mt-3 max-w-[40ch] text-ink/60">{description}</p>
+      <h1 class="project-hero__title">{title}</h1>
+      <p class="project-hero__lede">{description}</p>
     </div>
   </Section>
 
   {
     cover && (
-      <Section class="mb-14 ">
-        <div class="relative">
-          <div class="rounded-xl absolute bg-surface translate-y-6 inset-0 mx-4 " />
-          <img
-            src={cover}
-            alt=""
-            class="w-full rounded-xl shadow-2xl shadow-black/10 relative "
-          />
+      <Section class="project-cover">
+        <div class="project-cover__frame">
+          <div class="project-cover__backdrop" />
+          <img src={cover} alt="" class="project-cover__image" />
         </div>
       </Section>
     )
   }
 
   <Section>
-    <Card rounded="rounded-lg" class="grid sm:grid-cols-3 gap-4">
+    <Card rounded="lg" class="project-meta">
       <div>
         <Eyebrow>Type</Eyebrow>
-        <p class="mt-1 font-bold">{type}</p>
+        <p class="project-meta__value">{type}</p>
       </div>
       <div>
         <Eyebrow>Role</Eyebrow>
-        <p class="mt-1 font-bold">{role}</p>
+        <p class="project-meta__value">{role}</p>
       </div>
       <div>
         <Eyebrow>Year</Eyebrow>
-        <p class="mt-1 font-bold">{year}</p>
+        <p class="project-meta__value">{year}</p>
       </div>
       {
         tags.length > 0 && (
-          <div class="sm:col-span-3">
+          <div class="project-meta__tags">
             <Eyebrow>Tags</Eyebrow>
-            <p class="mt-1 font-bold">
+            <p class="project-meta__value">
               {tags.map((tag, i) => (
                 <span>
                   {tag}
@@ -95,15 +92,15 @@ const { Content } = await render(project);
     </Card>
   </Section>
 
-  <Section class="mt-10">
-    <div class="content-body">
+  <Section class="project-section">
+    <Prose>
       <Content />
-    </div>
+    </Prose>
   </Section>
 
   {
     (repoUrl || liveUrl || sandboxUrl) && (
-      <Section class="mt-6">
+      <Section class="project-links-section">
         <ProjectLinks
           repoUrl={repoUrl}
           liveUrl={liveUrl}
@@ -115,7 +112,7 @@ const { Content } = await render(project);
 
   {
     quote && attribution && (
-      <Section class="mt-10">
+      <Section class="project-section">
         <QuoteBlock quote={quote} attribution={attribution} avatar={avatar} />
       </Section>
     )
@@ -123,55 +120,87 @@ const { Content } = await render(project);
 </BaseLayout>
 
 <style>
-  /* Pulls the Tailwind theme in so @apply resolves here. Emits no CSS itself. */
-  @reference "../../styles/global.css";
+  .project-hero {
+    padding-block: var(--space-12);
+    text-align: center;
+  }
 
-  /* Descendants are rendered by <Content /> and never carry this component's
-     scope attribute, so they have to be matched globally. */
-  .content-body {
+  .project-hero__body {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    color: var(--color-ink);
+    align-items: center;
   }
 
-  .content-body :global(h1) {
-    @apply mt-2 text-3xl font-bold;
+  .project-hero__icon {
+    width: var(--space-24);
+    height: var(--space-24);
+    border-radius: var(--radius-xs);
+    object-fit: contain;
   }
 
-  .content-body :global(h2) {
-    @apply mt-2 text-2xl font-bold;
+  .project-hero__title {
+    margin-top: var(--space-3);
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl-lh);
+    font-weight: var(--weight-bold);
   }
 
-  .content-body :global(h3) {
-    @apply mt-2 text-xl font-bold;
+  .project-hero__lede {
+    max-width: 40ch;
+    margin-top: var(--space-3);
+    color: var(--color-ink-60);
   }
 
-  .content-body :global(h4) {
-    @apply mt-2 text-lg font-bold;
+  .project-cover {
+    margin-bottom: var(--space-14);
   }
 
-  .content-body :global(h5) {
-    @apply mt-2 text-base font-bold;
+  .project-cover__frame {
+    position: relative;
   }
 
-  .content-body :global(h6) {
-    @apply mt-2 text-sm font-bold;
+  /* A surface panel peeking out below the cover, inset from both sides. */
+  .project-cover__backdrop {
+    position: absolute;
+    inset: 0;
+    margin-inline: var(--space-4);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-surface);
+    translate: 0 var(--space-6);
   }
 
-  .content-body :global(ul) {
-    list-style: disc;
-    padding-left: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
+  .project-cover__image {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-2xl);
   }
 
-  .content-body :global(a) {
-    color: var(--color-accent);
+  .project-meta {
+    display: grid;
+    gap: var(--space-4);
   }
 
-  .content-body :global(a:hover) {
-    text-decoration: underline;
+  .project-meta__value {
+    margin-top: var(--space-1);
+    font-weight: var(--weight-bold);
+  }
+
+  .project-section {
+    margin-top: var(--space-10);
+  }
+
+  .project-links-section {
+    margin-top: var(--space-6);
+  }
+
+  @media (min-width: 40rem) {
+    .project-meta {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .project-meta__tags {
+      grid-column: span 3 / span 3;
+    }
   }
 </style>

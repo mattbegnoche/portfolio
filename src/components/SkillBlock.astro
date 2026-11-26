@@ -12,11 +12,30 @@ const { title, skills } = Astro.props;
 
 <Card>
   <Eyebrow>{title}</Eyebrow>
-  <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-    {
-      skills.map((skill) => (
-        <li class="flex items-center gap-2 text-sm">{skill}</li>
-      ))
-    }
+  <ul class="skill-list">
+    {skills.map((skill) => <li class="skill-list__item">{skill}</li>)}
   </ul>
 </Card>
+
+<style>
+  .skill-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .skill-list__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-lh);
+  }
+
+  @media (min-width: 40rem) {
+    .skill-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

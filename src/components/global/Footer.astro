@@ -7,26 +7,35 @@ import StatusPill from "../ui/StatusPill.astro";
 
 const year = new Date().getFullYear();
 
-const menu = [
-  { href: "/", label: "Home" },
-  { href: "/works", label: "Works" },
-  { href: "/about", label: "About" },
-];
-
-const follow = [
-  { href: "https://x.com/MattBegnocheDev", label: "X (Twitter)" },
-  { href: "https://www.linkedin.com/in/matt-begnoche/", label: "LinkedIn" },
-  { href: "https://github.com/mattbegnoche", label: "GitHub" },
+const linkGroups = [
+  {
+    title: "Menu",
+    isExternal: false,
+    links: [
+      { href: "/", label: "Home" },
+      { href: "/works", label: "Works" },
+      { href: "/about", label: "About" },
+    ],
+  },
+  {
+    title: "Follow",
+    isExternal: true,
+    links: [
+      { href: "https://x.com/MattBegnocheDev", label: "X (Twitter)" },
+      { href: "https://www.linkedin.com/in/matt-begnoche/", label: "LinkedIn" },
+      { href: "https://github.com/mattbegnoche", label: "GitHub" },
+    ],
+  },
 ];
 ---
 
-<Section as="footer" class="pt-16 pb-32">
-  <div class="flex flex-col gap-4 sm:grid sm:grid-cols-6">
-    <Card class="sm:col-span-6">
-      <div class="flex flex-col sm:flex-row justify-between items-center gap-6">
-        <div class="text-center sm:text-left">
+<Section as="footer" class="footer">
+  <div class="footer__grid">
+    <Card class="footer__contact">
+      <div class="footer__contact-row">
+        <div class="footer__contact-text">
           <Eyebrow>Get in Touch</Eyebrow>
-          <h2 class="mt-2 text-2xl font-bold">Let's Connect</h2>
+          <h2 class="footer__heading">Let's Connect</h2>
         </div>
         <Button
           href="mailto:mattbegnochedev@gmail.com?subject=Hello!"
@@ -36,66 +45,163 @@ const follow = [
         </Button>
       </div>
     </Card>
-    <Card class="sm:col-span-2">
-      <div class="flex flex-col gap-4 sm:justify-between h-full">
-        <Eyebrow>Matt Begnoche</Eyebrow>
-        <p class="text-xl font-bold">
-          Full-stack JavaScript developer <span class="text-ink/50"
-            >that pilots AI to build real-world applications</span
-          >
-        </p>
-        <StatusPill title="Available">Available for work</StatusPill>
-      </div>
-    </Card>
-    <Card class="flex flex-col gap-12 h-full sm:col-span-4">
-      <div class="flex flex-col gap-10 sm:flex-row sm:justify-between h-full">
-        <div class="flex gap-16">
-          <div>
-            <Eyebrow>Menu</Eyebrow>
-            <ul class="mt-4 flex flex-col gap-2 text-lg font-bold">
-              {
-                menu.map((item) => (
-                  <li>
-                    <a
-                      href={item.href}
-                      class="transition-colors duration-150 hover:text-accent"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-          <div>
-            <Eyebrow>Follow</Eyebrow>
-            <ul class="mt-4 flex flex-col gap-2 text-lg font-bold">
-              {
-                follow.map((item) => (
-                  <li>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="transition-colors duration-150 hover:text-accent"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div
-        class="flex flex-col gap-2 font-mono text-xs text-ink/50 sm:flex-row sm:items-center sm:justify-between"
-      >
-        <p>&copy; {year}, Matt Begnoche Dev</p>
-        <a href="#" class="transition-colors duration-150 hover:text-accent"
-          >Back to Top</a
+
+    <Card class="footer__bio">
+      <Eyebrow>Matt Begnoche</Eyebrow>
+      <p class="footer__tagline">
+        Full-stack JavaScript developer <span class="muted"
+          >that pilots AI to build real-world applications</span
         >
+      </p>
+      <StatusPill title="Available">Available for work</StatusPill>
+    </Card>
+
+    <Card class="footer__links">
+      <div class="footer__groups">
+        {
+          linkGroups.map((group) => (
+            <div>
+              <Eyebrow>{group.title}</Eyebrow>
+              <ul class="footer__list">
+                {group.links.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      class="footer__link"
+                      target={group.isExternal ? "_blank" : undefined}
+                      rel={group.isExternal ? "noopener noreferrer" : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <div class="footer__meta">
+        <p>&copy; {year}, Matt Begnoche Dev</p>
+        <a href="#" class="footer__link">Back to Top</a>
       </div>
     </Card>
   </div>
 </Section>
+
+<style>
+  .footer {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-32);
+  }
+
+  .footer__grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .footer__contact-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .footer__contact-text {
+    text-align: center;
+  }
+
+  .footer__heading {
+    margin-top: var(--space-2);
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .footer__bio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .footer__tagline {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .footer__groups {
+    display: flex;
+    flex: 1;
+    gap: var(--space-16);
+  }
+
+  .footer__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    font-size: var(--text-lg);
+    line-height: var(--text-lg-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .footer__link {
+    transition: color var(--duration-fast);
+  }
+
+  .footer__link:hover {
+    color: var(--color-accent);
+  }
+
+  .footer__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs-lh);
+    color: var(--color-ink-50);
+  }
+
+  @media (min-width: 40rem) {
+    .footer__grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .footer__contact {
+      grid-column: span 6;
+    }
+
+    .footer__contact-row {
+      flex-direction: row;
+    }
+
+    .footer__contact-text {
+      text-align: left;
+    }
+
+    .footer__bio {
+      grid-column: span 2;
+      justify-content: space-between;
+    }
+
+    .footer__links {
+      grid-column: span 4;
+    }
+
+    .footer__meta {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

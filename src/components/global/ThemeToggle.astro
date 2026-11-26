@@ -8,11 +8,50 @@ import MoonIcon from "../icons/MoonIcon.astro";
   type="button"
   aria-label="Toggle color theme"
   title="Toggle color theme"
-  class="flex h-10 w-10 items-center justify-center rounded-m text-ink/70 transition-colors duration-200 hover:bg-black/5 hover:text-ink dark:hover:bg-white/10"
+  class="theme-toggle"
 >
-  <SunIcon class="h-5 w-5 dark:hidden" />
-  <MoonIcon class="hidden h-5 w-5 dark:block" />
+  <SunIcon class="theme-toggle__icon theme-toggle__sun" />
+  <MoonIcon class="theme-toggle__icon theme-toggle__moon" />
 </button>
+
+<style>
+  .theme-toggle {
+    display: flex;
+    width: var(--space-10);
+    height: var(--space-10);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-m);
+    color: var(--color-ink-70);
+    transition:
+      background-color var(--duration-base),
+      color var(--duration-base);
+  }
+
+  .theme-toggle:hover {
+    background-color: var(--color-overlay);
+    color: var(--color-ink);
+  }
+
+  /* Icons are child components that don't forward this component's scope
+     attribute, so they're matched globally under the scoped button. */
+  .theme-toggle :global(.theme-toggle__icon) {
+    width: var(--space-5);
+    height: var(--space-5);
+  }
+
+  .theme-toggle :global(.theme-toggle__moon) {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .theme-toggle :global(.theme-toggle__sun) {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .theme-toggle :global(.theme-toggle__moon) {
+    display: block;
+  }
+</style>
 
 <script>
   const button = document.getElementById("theme-toggle");

@@ -4,27 +4,47 @@ import type { HTMLAttributes } from "astro/types";
 /**
  * Surface panel.
  *
- * `rounded` and `padding` take raw Tailwind classes, so they accept responsive
- * variants (`padding="p-6 sm:p-10"`). Passing one *replaces* the default rather
- * than sitting alongside it — two competing utilities of equal specificity are
- * resolved by stylesheet order, not by class attribute order, so `p-4` would
- * otherwise silently lose to a baked-in `p-6`.
+ * Card owns exactly three properties — radius, padding and background — and
+ * reads each from a custom property. A parent customizes them by setting the
+ * custom property on its own class rather than overriding the property, so
+ * there's never a specificity contest between two scoped rules:
+ *
+ *   <Card class="hero-card" />
+ *   .hero-card { --card-padding: var(--space-6) 0 0 var(--space-6); }
+ *
+ * Layout (grid placement, flex, gap) isn't touched by Card, so a parent can
+ * set it directly through `class`.
  */
+type Radius = "xs" | "sm" | "m" | "lg" | "xl" | "xxl";
+
 type Props = HTMLAttributes<"div"> & {
   as?: "div" | "article" | "section";
-  rounded?: string;
-  padding?: string;
+  rounded?: Radius;
 };
 
 const {
   as: Tag = "div",
-  rounded = "rounded-xxl",
-  padding = "p-6",
+  rounded = "xxl",
   class: className,
   ...rest
 }: Props = Astro.props;
 ---
 
-<Tag {...rest} class:list={[rounded, padding, "bg-surface ", className]}>
+<Tag {...rest} class:list={["card", `card--radius-${rounded}`, className]}>
   <slot />
 </Tag>
+
+<style>
+  .card {
+    border-radius: var(--card-radius);
+    padding: var(--card-padding, var(--space-6));
+    background-color: var(--card-bg, var(--color-surface));
+  }
+
+  .card--radius-xs { --card-radius: var(--radius-xs); }
+  .card--radius-sm { --card-radius: var(--radius-sm); }
+  .card--radius-m { --card-radius: var(--radius-m); }
+  .card--radius-lg { --card-radius: var(--radius-lg); }
+  .card--radius-xl { --card-radius: var(--radius-xl); }
+  .card--radius-xxl { --card-radius: var(--radius-xxl); }
+</style>

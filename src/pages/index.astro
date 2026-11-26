@@ -14,31 +14,78 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
   .slice(0, 3);
 ---
 <BaseLayout title="Home">
-  <Section id="hero" class="mt-8">
+  <Section id="hero" class="home-hero">
     <AboutCards />
   </Section>
-  <Section class="mt-16">
-    <div class="flex items-center justify-between">
+  <Section class="home-section">
+    <div class="home-section__header">
       <div>
         <Eyebrow>Projects</Eyebrow>
-        <h2 class="mt-2 text-2xl font-bold">Latest Projects</h2>
+        <h2 class="home-heading">Latest Projects</h2>
       </div>
-      <div class="hidden sm:block">
+      <div class="home-view-all home-view-all--header">
         <Button href="/works" variant="surface" size="sm">View All</Button>
       </div>
     </div>
-    <div class="mt-6">
+    <div class="home-section__body">
       <WorksSlider projects={projects} />
     </div>
-    <div class="mt-6 sm:hidden">
+    <div class="home-view-all home-view-all--footer">
       <Button href="/works" variant="surface">View All</Button>
     </div>
   </Section>
-  <Section class="mt-16">
+  <Section class="home-section">
     <Eyebrow>Tech Stack</Eyebrow>
-    <h2 class="mt-2 text-2xl font-bold">What I Use</h2>
-    <div class="mt-6">
+    <h2 class="home-heading">What I Use</h2>
+    <div class="home-section__body">
       <TechStack />
     </div>
   </Section>
 </BaseLayout>
+
+<style>
+  .home-hero {
+    margin-top: var(--space-8);
+  }
+
+  .home-section {
+    margin-top: var(--space-16);
+  }
+
+  .home-section__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .home-heading {
+    margin-top: var(--space-2);
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .home-section__body {
+    margin-top: var(--space-6);
+  }
+
+  /* One "View All" sits beside the heading on wide screens; the other sits
+     under the slider, full width, on narrow ones. */
+  .home-view-all--header {
+    display: none;
+  }
+
+  .home-view-all--footer {
+    margin-top: var(--space-6);
+  }
+
+  @media (min-width: 40rem) {
+    .home-view-all--header {
+      display: block;
+    }
+
+    .home-view-all--footer {
+      display: none;
+    }
+  }
+</style>

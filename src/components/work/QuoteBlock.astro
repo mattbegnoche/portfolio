@@ -11,15 +11,40 @@ interface Props {
 const { quote, attribution, avatar } = Astro.props;
 ---
 
-<Card rounded="rounded-sm">
+<Card rounded="sm">
   <Eyebrow>Feedback</Eyebrow>
-  <p class="mt-3 text-lg font-bold">{quote}</p>
-  <div class="mt-4 flex items-center gap-3">
-    {
-      avatar && (
-        <img src={avatar} alt="" class="h-8 w-8 rounded-full object-cover" loading="lazy" />
-      )
-    }
-    <p class="text-sm text-ink/60">{attribution}</p>
+  <p class="quote__text">{quote}</p>
+  <div class="quote__byline">
+    {avatar && <img src={avatar} alt="" class="quote__avatar" loading="lazy" />}
+    <p class="quote__attribution">{attribution}</p>
   </div>
 </Card>
+
+<style>
+  .quote__text {
+    margin-top: var(--space-3);
+    font-size: var(--text-lg);
+    line-height: var(--text-lg-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .quote__byline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .quote__avatar {
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: var(--radius-full);
+    object-fit: cover;
+  }
+
+  .quote__attribution {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-lh);
+    color: var(--color-ink-60);
+  }
+</style>

@@ -7,26 +7,23 @@ const categories = (await getCollection("techStack")).sort(
 );
 ---
 
-<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+<div class="tech-stack">
   {
     categories.map(({ data: category }) => (
       <div>
         <Eyebrow>{category.label}</Eyebrow>
-        <div class="mt-4 flex flex-col gap-4">
+        <div class="tech-stack__tools">
           {category.tools.map((tool) => (
-            <div class="flex items-center gap-3 pt-2 border-t border-t-ink/5">
+            <div class="tech-stack__tool">
               <img
                 src={tool.icon}
                 alt=""
-                class:list={[
-                  "h-8 w-8 rounded-xxs",
-                  tool.invert && "dark:invert",
-                ]}
+                class:list={["tech-stack__icon", tool.invert && "invert-on-dark"]}
                 loading="lazy"
               />
               <div>
-                <p class="text-sm font-bold">{tool.name}</p>
-                <p class="text-xs text-ink/50">{tool.blurb}</p>
+                <p class="tech-stack__name">{tool.name}</p>
+                <p class="tech-stack__blurb">{tool.blurb}</p>
               </div>
             </div>
           ))}
@@ -35,3 +32,56 @@ const categories = (await getCollection("techStack")).sort(
     ))
   }
 </div>
+
+<style>
+  .tech-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .tech-stack__tools {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .tech-stack__tool {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-ink-05);
+  }
+
+  .tech-stack__icon {
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: var(--radius-xxs);
+  }
+
+  .tech-stack__name {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-lh);
+    font-weight: var(--weight-bold);
+  }
+
+  .tech-stack__blurb {
+    font-size: var(--text-xs);
+    line-height: var(--text-xs-lh);
+    color: var(--color-ink-50);
+  }
+
+  @media (min-width: 40rem) {
+    .tech-stack {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .tech-stack {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -12,49 +12,131 @@ const navItems = [
 ];
 const currentPath = Astro.url.pathname;
 
-const tooltipClass =
-  "pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 whitespace-nowrap rounded-xxxs bg-ink px-2.5 py-1 font-mono text-[0.7rem] text-paper opacity-0 transition-opacity duration-150 group-hover:opacity-100";
+const isCurrent = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath.startsWith(href);
 ---
 
-<nav class="sticky top-5 z-50 mt-5 flex justify-center px-4">
-  <div
-    class="flex items-center gap-1 rounded-xl border border-hairline bg-surface p-1.5 shadow-lg shadow-black/5"
-  >
+<nav class="pill-nav">
+  <div class="pill-nav__bar">
     {
-      navItems.map(({ href, label, Icon }) => {
-        const isActive =
-          href === "/" ? currentPath === "/" : currentPath.startsWith(href);
-        return (
-          <a
-            href={href}
-            aria-label={label}
-            aria-current={isActive ? "page" : undefined}
-            class:list={[
-              "group relative flex h-10 w-10 items-center justify-center rounded-m transition-colors duration-200",
-              isActive
-                ? "bg-accent text-white"
-                : "text-ink/70 hover:bg-black/5 dark:hover:bg-white/10 hover:text-ink",
-            ]}
-          >
-            <Icon class="h-5 w-5" />
-            <span class={tooltipClass}>{label}</span>
-          </a>
-        );
-      })
+      navItems.map(({ href, label, Icon }) => (
+        <a
+          href={href}
+          aria-label={label}
+          aria-current={isCurrent(href) ? "page" : undefined}
+          class="pill-nav__item"
+        >
+          <Icon class="pill-nav__icon" />
+          <span class="pill-nav__tooltip">{label}</span>
+        </a>
+      ))
     }
-    <div class="mx-1 h-6 w-px bg-hairline" aria-hidden="true"></div>
-    <span class="group relative inline-flex">
+    <div class="pill-nav__divider" aria-hidden="true"></div>
+    <span class="pill-nav__toggle">
       <ThemeToggle />
-      <span class={tooltipClass}>Toggle theme</span>
+      <span class="pill-nav__tooltip">Toggle theme</span>
     </span>
-    <div class="mx-1 h-6 w-px bg-hairline" aria-hidden="true"></div>
+    <div class="pill-nav__divider" aria-hidden="true"></div>
     <a
       href="mailto:mattbegnochedev@gmail.com?subject=Hello!"
       aria-label="Say Hi"
-      class="group relative flex h-10 w-10 items-center justify-center rounded-m bg-accent text-white transition-colors duration-200 hover:bg-accent-dark"
+      class="pill-nav__item pill-nav__item--cta"
     >
-      <MessageIcon class="h-5 w-5" />
-      <span class={tooltipClass}>Say Hi</span>
+      <MessageIcon class="pill-nav__icon" />
+      <span class="pill-nav__tooltip">Say Hi</span>
     </a>
   </div>
 </nav>
+
+<style>
+  .pill-nav {
+    position: sticky;
+    top: var(--space-5);
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-5);
+    padding-inline: var(--space-4);
+  }
+
+  .pill-nav__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-surface);
+    padding: var(--space-1-5);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .pill-nav__item {
+    position: relative;
+    display: flex;
+    width: var(--space-10);
+    height: var(--space-10);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-m);
+    color: var(--color-ink-70);
+    transition:
+      background-color var(--duration-base),
+      color var(--duration-base);
+  }
+
+  .pill-nav__item:hover {
+    background-color: var(--color-overlay);
+    color: var(--color-ink);
+  }
+
+  .pill-nav__item[aria-current="page"],
+  .pill-nav__item--cta {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  .pill-nav__item--cta:hover {
+    background-color: var(--color-accent-dark);
+    color: var(--color-white);
+  }
+
+  .pill-nav__item :global(.pill-nav__icon) {
+    width: var(--space-5);
+    height: var(--space-5);
+  }
+
+  .pill-nav__toggle {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .pill-nav__divider {
+    width: 1px;
+    height: var(--space-6);
+    margin-inline: var(--space-1);
+    background-color: var(--color-hairline);
+  }
+
+  .pill-nav__tooltip {
+    pointer-events: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-top: var(--space-2);
+    transform: translateX(-50%);
+    white-space: nowrap;
+    border-radius: var(--radius-xxxs);
+    background-color: var(--color-ink);
+    padding: var(--space-1) var(--space-2-5);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-paper);
+    opacity: 0;
+    transition: opacity var(--duration-fast);
+  }
+
+  .pill-nav__item:hover .pill-nav__tooltip,
+  .pill-nav__toggle:hover .pill-nav__tooltip {
+    opacity: 1;
+  }
+</style>

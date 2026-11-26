@@ -1,0 +1,30 @@
+@import "@fontsource/inter/latin-300.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
+@import "@fontsource/dm-mono/latin-400.css";
+@import "@fontsource/dm-mono/latin-500.css";
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Secondary half of a two-tone heading: "Curated set <span class="muted">of
+   projects I love</span>". Used on nearly every page, so it lives globally. */
+.muted {
+  color: var(--color-ink-50);
+}
+
+/* For dark brand marks (logos, tool icons) that disappear on the dark theme.
+   Applied per-image from content data (`invert: true`). */
+:root[data-theme="dark"] .invert-on-dark {
+  filter: invert(1);
+}

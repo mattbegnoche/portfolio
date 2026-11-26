@@ -11,6 +11,16 @@ type Props = HTMLAttributes<"p"> & {
 const { as: Tag = "p", class: className, ...rest }: Props = Astro.props;
 ---
 
-<Tag {...rest} class:list={["font-mono text-xs text-ink/50 uppercase", className]}>
+<Tag {...rest} class:list={["eyebrow", className]}>
   <slot />
 </Tag>
+
+<style>
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs-lh);
+    color: var(--color-ink-50);
+    text-transform: uppercase;
+  }
+</style>
