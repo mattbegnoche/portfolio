@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "defaultTarget": "all",
+  "githubAccount": "mattbegnoche",
+  "hosting": {
+    "provider": "none"
+  },
+  "buildScript": "build",
+  "beforePublish": [],
+  "afterPublish": []
+}
