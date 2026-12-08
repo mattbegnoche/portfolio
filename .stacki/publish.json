@@ -3,9 +3,18 @@
   "defaultTarget": "all",
   "githubAccount": "mattbegnoche",
   "hosting": {
-    "provider": "none"
+    "provider": "netlify",
+    "siteId": "69a78a86-022d-4606-85f4-5bafae5dd520"
   },
   "buildScript": "build",
   "beforePublish": [],
-  "afterPublish": []
+  "afterPublish": [],
+  "publishedSite": {
+    "hosting": {
+      "provider": "netlify",
+      "siteId": "69a78a86-022d-4606-85f4-5bafae5dd520"
+    },
+    "source": "discovered",
+    "url": "https://mattbegnoche.com"
+  }
 }
