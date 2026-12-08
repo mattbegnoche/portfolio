@@ -1,0 +1,109 @@
+import type { ReactNode } from 'react';
+import type { MessageKey } from '../lib/i18n/localeContext';
+import type { FormatState, Mark, RichTextAction } from './richTextCommands';
+import type { RichTool } from './richToolbarModel';
+import {
+  BoldIcon,
+  BulletListIcon,
+  ClearFormatIcon,
+  CodeBlockIcon,
+  ComponentToolIcon,
+  HtmlBlockIcon,
+  FootnoteIcon,
+  ImageToolIcon,
+  InlineCodeIcon,
+  ItalicIcon,
+  LinkIcon,
+  NumberListIcon,
+  QuoteIcon,
+  RedoIcon,
+  RuleIcon,
+  StrikeIcon,
+  SubscriptIcon,
+  SuperscriptIcon,
+  TableToolIcon,
+  TaskListIcon,
+  UnderlineIcon,
+  UndoIcon,
+} from './richTextIcons';
+
+export const MOD = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl+';
+
+export interface RichToolSpec {
+  readonly label: MessageKey;
+  readonly keys: string;
+  readonly icon: ReactNode;
+  readonly pressed: (format: FormatState) => boolean | undefined;
+  readonly action: RichTextAction | FieldTool;
+}
+
+export type FieldTool = 'image' | 'table' | 'taskList' | 'footnote' | 'component';
+
+const ICON_PX = 14;
+const never = (): undefined => undefined;
+
+export const RICH_TOOL_SPECS: { readonly [tool in RichTool]: RichToolSpec } = {
+  bold: markSpec('bold', 'ui.htmlToolbar.bold', `${MOD}B`, <BoldIcon size={ICON_PX} />),
+  italic: markSpec('italic', 'ui.htmlToolbar.italic', `${MOD}I`, <ItalicIcon size={ICON_PX} />),
+  underline: markSpec('underline', 'ui.htmlToolbar.underline', `${MOD}U`, <UnderlineIcon size={ICON_PX} />),
+  strike: markSpec('strike', 'ui.htmlToolbar.strikethrough', `${MOD}⇧X`, <StrikeIcon size={ICON_PX} />),
+  code: markSpec('code', 'ui.htmlToolbar.inlineCode', `${MOD}E`, <InlineCodeIcon size={ICON_PX} />),
+  superscript: markSpec('superscript', 'ui.htmlToolbar.superscript', `${MOD}.`, <SuperscriptIcon size={ICON_PX} />),
+  subscript: markSpec('subscript', 'ui.htmlToolbar.subscript', `${MOD},`, <SubscriptIcon size={ICON_PX} />),
+  link: {
+    label: 'ui.htmlToolbar.link',
+    keys: `${MOD}K`,
+    icon: <LinkIcon size={ICON_PX} />,
+    pressed: (format) => format.link !== undefined,
+    action: { kind: 'link' },
+  },
+  image: { label: 'ui.htmlField.image', keys: '', icon: <ImageToolIcon size={ICON_PX} />, pressed: never, action: 'image' },
+  table: { label: 'ui.htmlToolbar.table', keys: '', icon: <TableToolIcon size={ICON_PX} />, pressed: never, action: 'table' },
+  taskList: { label: 'ui.htmlToolbar.taskList', keys: '- [ ]', icon: <TaskListIcon size={ICON_PX} />, pressed: never, action: 'taskList' },
+  footnote: { label: 'ui.htmlToolbar.footnote', keys: '[^1]', icon: <FootnoteIcon size={ICON_PX} />, pressed: never, action: 'footnote' },
+  bulletList: {
+    label: 'ui.htmlToolbar.bulletedList',
+    keys: `${MOD}⇧8`,
+    icon: <BulletListIcon size={ICON_PX} />,
+    pressed: (format) => format.list === 'ul',
+    action: { kind: 'list', list: 'ul' },
+  },
+  numberList: {
+    label: 'ui.htmlToolbar.numberedList',
+    keys: `${MOD}⇧7`,
+    icon: <NumberListIcon size={ICON_PX} />,
+    pressed: (format) => format.list === 'ol',
+    action: { kind: 'list', list: 'ol' },
+  },
+  quote: {
+    label: 'ui.htmlToolbar.quote',
+    keys: `${MOD}⇧9`,
+    icon: <QuoteIcon size={ICON_PX} />,
+    pressed: (format) => format.block === 'blockquote',
+    action: { kind: 'block', block: 'blockquote' },
+  },
+  rule: { label: 'ui.htmlToolbar.divider', keys: '---', icon: <RuleIcon size={ICON_PX} />, pressed: never, action: { kind: 'rule' } },
+  codeBlock: {
+    label: 'ui.htmlToolbar.codeBlock',
+    keys: '```',
+    icon: <CodeBlockIcon size={ICON_PX} />,
+    pressed: (format) => format.block === 'pre',
+    action: { kind: 'block', block: 'pre' },
+  },
+  component: { label: 'ui.richMdx.insert', keys: '', icon: <ComponentToolIcon size={ICON_PX} />, pressed: never, action: 'component' },
+  htmlBlock: { label: 'ui.htmlToolbar.htmlBlock', keys: '', icon: <HtmlBlockIcon size={ICON_PX} />, pressed: never, action: { kind: 'htmlBlock' } },
+  clear: { label: 'ui.htmlToolbar.clearFormatting', keys: `${MOD}\\`, icon: <ClearFormatIcon size={ICON_PX} />, pressed: never, action: { kind: 'clear' } },
+  undo: { label: 'ui.htmlToolbar.undo', keys: `${MOD}Z`, icon: <UndoIcon size={ICON_PX} />, pressed: never, action: { kind: 'history', step: 'undo' } },
+  redo: { label: 'ui.htmlToolbar.redo', keys: `${MOD}⇧Z`, icon: <RedoIcon size={ICON_PX} />, pressed: never, action: { kind: 'history', step: 'redo' } },
+};
+
+function markSpec(mark: Mark, label: MessageKey, keys: string, icon: ReactNode): RichToolSpec {
+  return { label, keys, icon, pressed: (format) => format.marks.has(mark), action: { kind: 'mark', mark } };
+}
+
+export function richToolLabel(tool: RichTool, format: FormatState): MessageKey {
+  if (tool === 'link') {
+    return format.link === undefined ? 'ui.htmlToolbar.link' : 'ui.htmlLink.edit';
+  }
+  return RICH_TOOL_SPECS[tool].label;
+}

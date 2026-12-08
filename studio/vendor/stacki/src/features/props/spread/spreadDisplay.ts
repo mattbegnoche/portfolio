@@ -1,0 +1,160 @@
+
+import type { Attr } from '../../../../shared/page/pageNode';
+import { LIMITS } from '../../../../shared/core/limits';
+import type { MessageKey } from '../../../../shared/properties/i18n/messageRef';
+import type { SpreadFieldReading, SpreadValue } from '../../../editor/spread/spreadFields';
+import { valueCode } from '../../../editor/spread/spreadValue';
+import type { FieldDefinition } from '../propRules';
+import { arrayItems, objectFields } from '../arrayValue';
+
+export interface SpreadMarkText {
+  readonly tone: 'filled' | 'maybe' | 'overrides';
+  readonly source: string;
+  readonly tip: MessageKey;
+}
+
+export interface SpreadView {
+  readonly shown: Attr | undefined;
+  readonly unknown: boolean;
+  readonly fromSpread: boolean;
+  readonly supplies: boolean;
+  readonly replaced: boolean;
+  readonly mark: SpreadMarkText | undefined;
+}
+
+type Shown = { readonly kind: 'attr'; readonly attr: Attr | undefined } | { readonly kind: 'unknown' };
+
+const UNKNOWN_SHOWN: Shown = { kind: 'unknown' };
+
+export function spreadView(reading: SpreadFieldReading, field: FieldDefinition, written: Attr | undefined): SpreadView {
+  const state = reading.field;
+  const own = { shown: written, unknown: false, fromSpread: false, supplies: false, replaced: false, mark: undefined };
+  switch (state.kind) {
+    case 'none':
+      return own;
+    case 'overrides':
+      return { ...own, mark: { tone: 'overrides', source: state.source, tip: 'props.spread.overrides' } };
+    case 'adds':
+      return { ...own, mark: { tone: 'maybe', source: state.source, tip: 'props.spread.addsClasses' } };
+    case 'maybe':
+      return state.showsWritten
+        ? { ...own, supplies: true, mark: { tone: 'maybe', source: state.source, tip: 'props.spread.mayReplace' } }
+        : { ...own, shown: undefined, unknown: true, supplies: true, mark: { tone: 'maybe', source: state.source, tip: 'props.spread.may' } };
+    case 'filled': {
+      const shown = shownValue(state.value, field);
+      const nothing = isNothing(state.value);
+      return {
+        shown: shown.kind === 'attr' ? shown.attr : undefined,
+        unknown: shown.kind === 'unknown',
+        fromSpread: true,
+        supplies: !nothing,
+        replaced: state.replacesWritten,
+        mark: { tone: 'filled', source: state.source, tip: filledTip({ value: state.value, shown, replaces: state.replacesWritten }) },
+      };
+    }
+    default: {
+      const exhaustive: never = state;
+      return exhaustive;
+    }
+  }
+}
+
+function filledTip(filled: { readonly value: SpreadValue; readonly shown: Shown; readonly replaces: boolean }): MessageKey {
+  const { value, shown, replaces } = filled;
+  if (replaces) {
+    return 'props.spread.replaced';
+  }
+  if (shown.kind === 'unknown') {
+    return 'props.spread.unknown';
+  }
+  if (isNothing(value)) {
+    return 'props.spread.nothing';
+  }
+  return value.kind !== 'unknown' && value.varies ? 'props.spread.example' : 'props.spread.from';
+}
+
+function isNothing(value: SpreadValue): boolean {
+  return value.kind === 'primitive' && value.value === undefined;
+}
+
+function shownValue(value: SpreadValue, field: FieldDefinition): Shown {
+  switch (value.kind) {
+    case 'unknown':
+      return UNKNOWN_SHOWN;
+    case 'primitive':
+      return shownPrimitive(value, field);
+    case 'asset':
+      return field.type === 'boolean' || field.type === 'number' || field.type === 'enum'
+        ? UNKNOWN_SHOWN
+        : { kind: 'attr', attr: { type: 'expr', value: value.name } };
+    case 'array':
+    case 'object': {
+      const code = valueCode(value);
+      const drawn = code !== undefined && drawsCode(field, code);
+      return drawn ? { kind: 'attr', attr: { type: 'expr', value: code } } : UNKNOWN_SHOWN;
+    }
+    default: {
+      const exhaustive: never = value;
+      return exhaustive;
+    }
+  }
+}
+
+function shownPrimitive(literal: Extract<SpreadValue, { readonly kind: 'primitive' }>, field: FieldDefinition): Shown {
+  const value = literal.value;
+  if (value === undefined) {
+    return { kind: 'attr', attr: undefined };
+  }
+  if (field.type === 'boolean' && typeof value !== 'boolean') {
+    return UNKNOWN_SHOWN;
+  }
+  if (typeof value === 'string') {
+    return value.length > LIMITS.attrCharsMax ? UNKNOWN_SHOWN : { kind: 'attr', attr: { type: 'string', value } };
+  }
+  return { kind: 'attr', attr: { type: 'expr', value: String(value) } };
+}
+
+function drawsCode(field: FieldDefinition, code: string): boolean {
+  if (field.type === 'attrs') {
+    return objectFields(code) !== undefined;
+  }
+  if (field.type !== 'code') {
+    return false;
+  }
+  return field.codeKind === 'object' ? objectFields(code) !== undefined : arrayItems(code, 0, 'bindable') !== undefined;
+}
+
+export type SpreadWrite =
+  | 'write'
+  | 'ignore'
+  | 'refuse';
+
+export function spreadWrite(
+  view: SpreadView,
+  edit: { readonly written: Attr | undefined; readonly next: Attr | undefined; readonly immediate: boolean },
+): SpreadWrite {
+  const { written, next } = edit;
+  if (next === undefined) {
+    if (written !== undefined) {
+      return 'write';
+    }
+    if (!view.fromSpread && !view.unknown) {
+      return 'write';
+    }
+    return edit.immediate && (view.supplies || view.unknown) ? 'refuse' : 'ignore';
+  }
+  const echoed = view.fromSpread && view.shown !== undefined && sameAttr(view.shown, next);
+  return echoed ? 'ignore' : 'write';
+}
+
+function sameAttr(left: Attr, right: Attr): boolean {
+  if (left.type === 'bare' || right.type === 'bare') {
+    return left.type === right.type;
+  }
+  return left.type === right.type && left.value === right.value;
+}
+
+export function spreadText(view: SpreadView): string | undefined {
+  const shown = view.shown;
+  return view.fromSpread && shown !== undefined && shown.type !== 'bare' ? shown.value : undefined;
+}

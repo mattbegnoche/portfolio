@@ -1,0 +1,55 @@
+import { assert } from '../../shared/core/assert';
+import { ok, type Result } from '../../shared/core/result';
+import { parseCountedTemplate, queueTemplateChildren, type TemplateAttribute, type TemplateNode } from './templateWalk';
+
+export type PassedValue = { readonly kind: 'literal'; readonly value: string } | { readonly kind: 'code' };
+
+export interface PassingInstance {
+  readonly attributes: ReadonlyMap<string, PassedValue>;
+}
+
+export function instancesPassing(source: string, names: ReadonlySet<string>, prop: string): Result<readonly PassingInstance[]> {
+  const template = parseCountedTemplate(source);
+  if (!template.ok) {
+    return template;
+  }
+  const found: PassingInstance[] = [];
+  const pending: TemplateNode[] = [template.value.root];
+  for (let index = 0; index < pending.length; index += 1) {
+    const node = pending[index];
+    assert(node !== undefined, 'instancesPassing: a queued node exists');
+    if (node.type === 'component' && names.has(node.name)) {
+      const attributes = new Map(node.attributes.flatMap((attribute) => passedOf(attribute)));
+      if (attributes.has(prop)) {
+        found.push({ attributes });
+      }
+    }
+    if ('children' in node && !(node.type === 'element' && ['script', 'style'].includes(node.name))) {
+      queueTemplateChildren(pending, node.children, template.value.nodeCount, (child) => child);
+    }
+  }
+  return ok(found);
+}
+
+function passedOf(attribute: TemplateAttribute): readonly (readonly [string, PassedValue])[] {
+  switch (attribute.kind) {
+    case 'quoted':
+      return [[attribute.name, { kind: 'literal', value: attribute.value }]];
+    case 'empty':
+      return [[attribute.name, { kind: 'literal', value: 'true' }]];
+    case 'expression': {
+      const literal = /^\s*(?:(["'`])([^"'`\\$]*)\1|(true|false))\s*$/.exec(attribute.value);
+      const value = literal?.[2] ?? literal?.[3];
+      return [[attribute.name, value === undefined ? { kind: 'code' } : { kind: 'literal', value }]];
+    }
+    case 'spread':
+      return [];
+    case 'shorthand':
+    case 'template-literal':
+      return [[attribute.name, { kind: 'code' }]];
+    default: {
+      const exhaustive: never = attribute.kind;
+      return exhaustive;
+    }
+  }
+}

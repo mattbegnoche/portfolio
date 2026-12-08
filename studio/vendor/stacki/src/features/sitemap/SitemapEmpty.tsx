@@ -1,0 +1,85 @@
+import type { MessageKey } from '../../lib/i18n/localeContext';
+import { useTranslate } from '../../lib/i18n/useTranslate';
+import { EmptyState } from '../../ui/EmptyState';
+import { SitemapHelp } from './SitemapHelp';
+import { BuildAction, FailureMark } from './SitemapHeader';
+import { SitemapIcon } from './SitemapStart';
+import type { SitemapNext } from './sitemapStatus';
+
+const WORDS: Readonly<Record<SitemapNext, { readonly title: MessageKey; readonly body: MessageKey }>> = {
+  build: { title: 'sitemapPanel.empty.title', body: 'sitemapPanel.empty.build' },
+  'start-preview': { title: 'sitemapPanel.empty.title', body: 'sitemapPanel.empty.preview' },
+  desktop: { title: 'sitemapPanel.empty.title', body: 'sitemapPanel.empty.desktop' },
+  nothing: { title: 'sitemapPanel.empty.title', body: 'sitemapPanel.empty.nothing' },
+};
+
+export function SitemapEmpty(props: {
+  readonly next: SitemapNext;
+  readonly building: boolean;
+  readonly failure: string | undefined;
+  readonly onBuild: (() => void) | undefined;
+  readonly onStart: (() => void) | undefined;
+}) {
+  const translate = useTranslate();
+  const { next, building } = props;
+  if (building) {
+    return (
+      <div className="sitemap-empty" data-sitemap-empty="building">
+        <EmptyState
+          icon={<SitemapIcon size={18} />}
+          title={translate('sitemapPanel.empty.buildingTitle')}
+          description={translate('sitemapPanel.empty.building')}
+          action={<BuildAction words={translate('sitemapPanel.build.first')} busy onBuild={undefined} icon={false} />}
+        />
+      </div>
+    );
+  }
+  const words = WORDS[next];
+  return (
+    <div className="sitemap-empty" data-sitemap-empty={next} data-seo-nothing>
+      <EmptyState icon={<SitemapIcon size={18} />} title={translate(words.title)} description={translate(words.body)} action={<EmptyAction {...props} />} />
+    </div>
+  );
+}
+
+function EmptyAction(props: {
+  readonly next: SitemapNext;
+  readonly failure: string | undefined;
+  readonly onBuild: (() => void) | undefined;
+  readonly onStart: (() => void) | undefined;
+}) {
+  const translate = useTranslate();
+  switch (props.next) {
+    case 'build':
+      return (
+        <span className="sitemap-empty-action">
+          <FailureMark failure={props.failure} />
+          <BuildAction
+            words={translate(props.failure === undefined ? 'sitemapPanel.build.first' : 'sitemapPanel.build.again')}
+            busy={false}
+            onBuild={props.onBuild}
+            icon={false}
+          />
+        </span>
+      );
+    case 'start-preview':
+      return (
+        <button type="button" className="primary" data-seo-start onClick={props.onStart}>
+          {translate('seo.generated.start')}
+        </button>
+      );
+    case 'desktop':
+      return (
+        <span className="sitemap-empty-desktop" data-sitemap-desktop>
+          {translate('sitemapPanel.empty.desktopNote')}
+          <SitemapHelp text={translate('sitemapPanel.help.desktop')} topic="desktop" />
+        </span>
+      );
+    case 'nothing':
+      return undefined;
+    default: {
+      const exhaustive: never = props.next;
+      return exhaustive;
+    }
+  }
+}

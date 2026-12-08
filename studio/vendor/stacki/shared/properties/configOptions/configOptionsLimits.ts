@@ -1,0 +1,17 @@
+export const CONFIG_OPTIONS_LIMITS = {
+  optionsMax: 256,
+  valueCharsMax: 2048,
+  listItemsMax: 64,
+  mapEntriesMax: 64,
+  keyCharsMax: 256,
+  pathSegmentsMax: 4,
+  pathCharsMax: 128,
+  snippetCharsMax: 4000,
+  changesMax: 24,
+  pluginsMax: 64,
+  envNamesMax: 128,
+  undoEntriesMax: 32,
+  sourceCharsMax: 1_000_000,
+  depthMax: 8,
+  synonymsMax: 12,
+} as const satisfies Record<string, number>;
