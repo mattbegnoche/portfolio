@@ -2,7 +2,6 @@
 import Eyebrow from "./ui/Eyebrow.astro";
 import StatusPill from "./ui/StatusPill.astro";
 import Card from "./ui/Card.astro";
-import ContributionGraph from "./ContributionGraph.astro";
 import LocationIcon from "./icons/LocationIcon.astro";
 import LocationTickIcon from "./icons/LocationTickIcon.astro";
 
@@ -52,11 +51,6 @@ const pins = Array.from({ length: PIN_COUNT }, (_, i) => i === ACTIVE_PIN_INDEX)
 &lt;/html&gt;</code></pre>
       <div class="code-window__fade" aria-hidden="true"></div>
     </div>
-  </Card>
-
-  <Card class="about-cards__card about-cards__activity">
-    <Eyebrow>GitHub Activity</Eyebrow>
-    <div class="about-cards__graph"><ContributionGraph /></div>
   </Card>
 
   <Card class="about-cards__card about-cards__learning">
@@ -201,7 +195,7 @@ const pins = Array.from({ length: PIN_COUNT }, (_, i) => i === ACTIVE_PIN_INDEX)
     }
 
     .about-cards__learning {
-      grid-column: span 4;
+      grid-column: span 6;
     }
   }
 </style>
