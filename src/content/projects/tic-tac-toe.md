@@ -10,7 +10,7 @@ repoUrl: https://github.com/mattbegnoche/FEM-tic-tac-toe
 liveUrl: https://tic-tac-toe-begnoche.netlify.app/
 order: 5
 featured: false
-draft: false
+draft: true
 ---
 
 A Frontend Mentor challenge built with no framework, no dependencies, and no build step — one `index.html`, one `styles.css`, one `script.js`. Pick your mark, play the CPU or a friend on the same device, and the board keeps a running tally of wins and ties until you quit.
